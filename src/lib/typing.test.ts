@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { clean, practiceBatch, same, typingDelta, typingMetrics } from "./typing";
+import { normalize } from "./text";
+import { clampSpellInput, clean, practiceBatch, same, typingDelta, typingMetrics } from "./typing";
 
 test("typing counts inserted characters and does not reward deletions", () => {
   assert.deepEqual(typingDelta("", "c", "cat"), { total: 1, correct: 1 });
@@ -109,4 +110,21 @@ test("practice can draw words from the whole pool, not just the first 60", () =>
     Array.from({ length: 10 }, (_, i) => `w${60 + i}`).some((id) => reachable.has(id)),
     "words after index 60 should be reachable",
   );
+});
+
+test("clampSpellInput drops overflow keystrokes while preserving valid spelling input", () => {
+  const clamped = clampSpellInput("applex", "apple");
+  assert.equal(clamped, "apple");
+  assert.equal(normalize(clamped), normalize("apple"));
+  assert.equal(clampSpellInput("Apple   ", "apple"), "Apple");
+
+  assert.equal(clampSpellInput("", "apple"), "");
+  assert.equal(clampSpellInput("app", "apple"), "app");
+
+  assert.equal(clampSpellInput("cafe\u0301", "café"), "café");
+  assert.equal(clampSpellInput("cafe\u0301s", "café"), "café");
+  assert.equal(clampSpellInput("caféx", "cafe\u0301"), "café");
+
+  assert.equal(clampSpellInput("ice cream!", "ice cream"), "ice cream");
+  assert.equal(clampSpellInput("well-beingx", "well-being"), "well-being");
 });

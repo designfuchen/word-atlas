@@ -16,6 +16,13 @@ export const clean = (text: string) =>
 export const same = (a: string, b: string) =>
   clean(a).toLowerCase() === clean(b).toLowerCase();
 
+/** Clamp spelling input to the visible slot count so trailing keys cannot invisibly fail submission. */
+export function clampSpellInput(raw: string, target: string): string {
+  return Array.from(raw.normalize("NFC"))
+    .slice(0, Array.from(target.normalize("NFC")).length)
+    .join("");
+}
+
 /** Use normalized Unicode code points consistently for scoring and highlighting. */
 export function correctCharacterCount(value: string, target: string) {
   const expected = Array.from(clean(target));
