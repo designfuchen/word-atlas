@@ -135,25 +135,67 @@ void main(){
 }`;
 
 function shader(gl: WebGL2RenderingContext, type: number, src: string) {
-  const s = gl.createShader(type)!;
+  const s = gl.createShader(type);
+  if (!s) throw new Error("shader");
   gl.shaderSource(s, src);
   gl.compileShader(s);
-  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || "shader");
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+    const log = gl.getShaderInfoLog(s) || "shader";
+    gl.deleteShader(s);
+    throw new Error(log);
+  }
   return s;
 }
 function program(gl: WebGL2RenderingContext, vs: string, fs: string) {
-  const p = gl.createProgram()!;
-  gl.attachShader(p, shader(gl, gl.VERTEX_SHADER, vs));
-  gl.attachShader(p, shader(gl, gl.FRAGMENT_SHADER, fs));
-  gl.linkProgram(p);
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || "link");
-  return p;
+  const p = gl.createProgram();
+  if (!p) throw new Error("program");
+  let v: WebGLShader | null = null;
+  let f: WebGLShader | null = null;
+  try {
+    v = shader(gl, gl.VERTEX_SHADER, vs);
+    f = shader(gl, gl.FRAGMENT_SHADER, fs);
+    gl.attachShader(p, v);
+    gl.attachShader(p, f);
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+      const log = gl.getProgramInfoLog(p) || "link";
+      gl.deleteProgram(p);
+      throw new Error(log);
+    }
+    gl.detachShader(p, v);
+    gl.detachShader(p, f);
+    return p;
+  } catch (err) {
+    gl.deleteProgram(p);
+    throw err;
+  } finally {
+    if (v) gl.deleteShader(v);
+    if (f) gl.deleteShader(f);
+  }
+}
+
+interface Uniforms {
+  neb: {
+    uTime: WebGLUniformLocation | null;
+    uYaw: WebGLUniformLocation | null;
+    uAspect: WebGLUniformLocation | null;
+    uIntro: WebGLUniformLocation | null;
+    uCore: WebGLUniformLocation | null;
+    uOct: WebGLUniformLocation | null;
+  };
+  star: {
+    uVP: WebGLUniformLocation | null;
+    uTime: WebGLUniformLocation | null;
+    uIntro: WebGLUniformLocation | null;
+    uScale: WebGLUniformLocation | null;
+    uHover: WebGLUniformLocation | null;
+    uMotion: WebGLUniformLocation | null;
+  };
 }
 
 export interface EngineOptions {
   quality: "high" | "low";
   reducedMotion: boolean;
-  preserve?: boolean;
   autoRotate?: number;
 }
 
@@ -173,7 +215,11 @@ export class GalaxyEngine {
   private star?: WebGLProgram;
   private neb?: WebGLProgram;
   private vao?: WebGLVertexArrayObject;
+  private buffers: WebGLBuffer[] = [];
   private stateBuf?: WebGLBuffer;
+  private u: Uniforms | null = null;
+  private contextLost = false;
+  private wantedRunning = false;
   private states: Float32Array;
   private vp = new Float32Array(16);
   private screen: Float32Array;
@@ -189,6 +235,27 @@ export class GalaxyEngine {
   autoRotate: number;
   onFrame?: () => void;
 
+  private readonly onContextLost = (e: Event) => {
+    e.preventDefault();
+    this.contextLost = true;
+    this.running = false;
+    cancelAnimationFrame(this.raf);
+  };
+
+  private readonly onContextRestored = () => {
+    if (!this.gl) return;
+    try {
+      this.contextLost = false;
+      this.initGL(this.gl);
+      this.setStates(this.states);
+      if (this.wantedRunning) this.start();
+    } catch {
+      this.gl = null;
+      this.ctx2d = this.canvas.getContext("2d");
+      if (this.wantedRunning) this.start();
+    }
+  };
+
   constructor(
     private canvas: HTMLCanvasElement,
     private layout: GalaxyLayout,
@@ -197,11 +264,19 @@ export class GalaxyEngine {
     this.states = new Float32Array(layout.n);
     this.screen = new Float32Array(layout.n * 3);
     this.autoRotate = opts.autoRotate ?? 0.035;
-    const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, premultipliedAlpha: true, preserveDrawingBuffer: !!opts.preserve, powerPreference: "high-performance" });
+    const gl = canvas.getContext("webgl2", {
+      antialias: false,
+      alpha: false,
+      premultipliedAlpha: true,
+      preserveDrawingBuffer: false,
+      powerPreference: "high-performance",
+    });
     if (gl) {
       try {
         this.initGL(gl);
         this.gl = gl;
+        canvas.addEventListener("webglcontextlost", this.onContextLost);
+        canvas.addEventListener("webglcontextrestored", this.onContextRestored);
       } catch {
         this.gl = null;
       }
@@ -216,12 +291,32 @@ export class GalaxyEngine {
 
   private initGL(gl: WebGL2RenderingContext) {
     const L = this.layout;
+    this.buffers = [];
     this.star = program(gl, STAR_VS, STAR_FS);
     this.neb = program(gl, NEBULA_VS, NEBULA_FS);
+    this.u = {
+      neb: {
+        uTime: gl.getUniformLocation(this.neb, "uTime"),
+        uYaw: gl.getUniformLocation(this.neb, "uYaw"),
+        uAspect: gl.getUniformLocation(this.neb, "uAspect"),
+        uIntro: gl.getUniformLocation(this.neb, "uIntro"),
+        uCore: gl.getUniformLocation(this.neb, "uCore"),
+        uOct: gl.getUniformLocation(this.neb, "uOct"),
+      },
+      star: {
+        uVP: gl.getUniformLocation(this.star, "uVP"),
+        uTime: gl.getUniformLocation(this.star, "uTime"),
+        uIntro: gl.getUniformLocation(this.star, "uIntro"),
+        uScale: gl.getUniformLocation(this.star, "uScale"),
+        uHover: gl.getUniformLocation(this.star, "uHover"),
+        uMotion: gl.getUniformLocation(this.star, "uMotion"),
+      },
+    };
     this.vao = gl.createVertexArray()!;
     gl.bindVertexArray(this.vao);
     const attr = (name: string, data: Float32Array, size: number, usage: number = gl.STATIC_DRAW) => {
       const buf = gl.createBuffer()!;
+      this.buffers.push(buf);
       gl.bindBuffer(gl.ARRAY_BUFFER, buf);
       gl.bufferData(gl.ARRAY_BUFFER, data, usage);
       const loc = gl.getAttribLocation(this.star!, name);
@@ -234,12 +329,32 @@ export class GalaxyEngine {
     attr("aSeed", L.seeds, 1);
     this.stateBuf = attr("aState", this.states, 1, gl.DYNAMIC_DRAW);
     gl.bindVertexArray(null);
+    gl.bindBuffer(gl.ARRAY_BUFFER, null);
+  }
+
+  private releaseGL() {
+    const gl = this.gl;
+    if (gl && !gl.isContextLost()) {
+      gl.bindVertexArray(null);
+      gl.bindBuffer(gl.ARRAY_BUFFER, null);
+      gl.useProgram(null);
+      for (const buf of this.buffers) gl.deleteBuffer(buf);
+      if (this.vao) gl.deleteVertexArray(this.vao);
+      if (this.star) gl.deleteProgram(this.star);
+      if (this.neb) gl.deleteProgram(this.neb);
+    }
+    this.buffers = [];
+    this.vao = undefined;
+    this.stateBuf = undefined;
+    this.star = undefined;
+    this.neb = undefined;
+    this.u = null;
   }
 
   setStates(states: Float32Array) {
     this.states.set(states);
     const gl = this.gl;
-    if (gl && this.stateBuf) {
+    if (gl && !this.contextLost && this.stateBuf) {
       gl.bindBuffer(gl.ARRAY_BUFFER, this.stateBuf);
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.states);
     }
@@ -248,7 +363,7 @@ export class GalaxyEngine {
   setState(i: number, s: StarState) {
     this.states[i] = s;
     const gl = this.gl;
-    if (gl && this.stateBuf) {
+    if (gl && !this.contextLost && this.stateBuf) {
       gl.bindBuffer(gl.ARRAY_BUFFER, this.stateBuf);
       gl.bufferSubData(gl.ARRAY_BUFFER, i * 4, this.states.subarray(i, i + 1));
     }
@@ -302,7 +417,8 @@ export class GalaxyEngine {
   }
 
   start() {
-    if (this.running) return;
+    this.wantedRunning = true;
+    if (this.running || this.contextLost) return;
     this.running = true;
     this.last = performance.now();
     const loop = (now: number) => {
@@ -314,13 +430,29 @@ export class GalaxyEngine {
   }
 
   stop() {
+    this.wantedRunning = false;
     this.running = false;
     cancelAnimationFrame(this.raf);
   }
 
-  /** Stop drawing. The context stays alive: the same canvas may be mounted again (React StrictMode). */
+  /** Render one fresh frame immediately so on-demand capture works with preserveDrawingBuffer: false. */
+  renderNow() {
+    if (this.contextLost) return this.canvas;
+    const now = performance.now();
+    const t = (now - this.t0) / 1000;
+    const intro = Math.min(1, (now - this.introStart) / 2600);
+    this.matrices();
+    if (this.gl) this.drawGL(t, intro);
+    else this.draw2D(t, intro);
+    return this.canvas;
+  }
+
+  /** Stop drawing and release GPU objects (context itself stays reusable for StrictMode remounts). */
   destroy() {
     this.stop();
+    this.canvas.removeEventListener("webglcontextlost", this.onContextLost);
+    this.canvas.removeEventListener("webglcontextrestored", this.onContextRestored);
+    this.releaseGL();
     this.onFrame = undefined;
   }
 
@@ -413,29 +545,31 @@ export class GalaxyEngine {
   }
 
   private drawGL(t: number, intro: number) {
-    const gl = this.gl!;
+    const gl = this.gl;
+    const u = this.u;
+    if (!gl || !u || !this.neb || !this.star || !this.vao || this.contextLost) return;
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     gl.disable(gl.BLEND);
-    gl.useProgram(this.neb!);
+    gl.useProgram(this.neb);
     const core = this.toScreen(0, 0, 0);
-    gl.uniform1f(gl.getUniformLocation(this.neb!, "uTime"), this.opts.reducedMotion ? 0 : t);
-    gl.uniform1f(gl.getUniformLocation(this.neb!, "uYaw"), this.cam.yaw);
-    gl.uniform1f(gl.getUniformLocation(this.neb!, "uAspect"), this.w / this.h);
-    gl.uniform1f(gl.getUniformLocation(this.neb!, "uIntro"), intro);
-    gl.uniform2f(gl.getUniformLocation(this.neb!, "uCore"), core ? core.x / this.w : 0.5, core ? 1 - core.y / this.h : 0.5);
-    gl.uniform1i(gl.getUniformLocation(this.neb!, "uOct"), this.opts.quality === "low" ? 3 : 5);
+    gl.uniform1f(u.neb.uTime, this.opts.reducedMotion ? 0 : t);
+    gl.uniform1f(u.neb.uYaw, this.cam.yaw);
+    gl.uniform1f(u.neb.uAspect, this.w / this.h);
+    gl.uniform1f(u.neb.uIntro, intro);
+    gl.uniform2f(u.neb.uCore, core ? core.x / this.w : 0.5, core ? 1 - core.y / this.h : 0.5);
+    gl.uniform1i(u.neb.uOct, this.opts.quality === "low" ? 3 : 5);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE);
-    gl.useProgram(this.star!);
-    gl.uniformMatrix4fv(gl.getUniformLocation(this.star!, "uVP"), false, this.vp);
-    gl.uniform1f(gl.getUniformLocation(this.star!, "uTime"), t);
-    gl.uniform1f(gl.getUniformLocation(this.star!, "uIntro"), intro);
-    gl.uniform1f(gl.getUniformLocation(this.star!, "uScale"), this.dpr * Math.min(this.w, this.h) / 520);
-    gl.uniform1f(gl.getUniformLocation(this.star!, "uHover"), this.hover);
-    gl.uniform1f(gl.getUniformLocation(this.star!, "uMotion"), this.opts.reducedMotion ? 0 : 1);
-    gl.bindVertexArray(this.vao!);
+    gl.useProgram(this.star);
+    gl.uniformMatrix4fv(u.star.uVP, false, this.vp);
+    gl.uniform1f(u.star.uTime, t);
+    gl.uniform1f(u.star.uIntro, intro);
+    gl.uniform1f(u.star.uScale, (this.dpr * Math.min(this.w, this.h)) / 520);
+    gl.uniform1f(u.star.uHover, this.hover);
+    gl.uniform1f(u.star.uMotion, this.opts.reducedMotion ? 0 : 1);
+    gl.bindVertexArray(this.vao);
     gl.drawArrays(gl.POINTS, 0, this.layout.n);
     gl.bindVertexArray(null);
   }

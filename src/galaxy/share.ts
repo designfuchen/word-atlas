@@ -4,7 +4,7 @@ const SERIF = '"Fraunces Variable", "Songti SC", "Noto Serif SC", Georgia, serif
 const SANS = '-apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
 
 /** "My word galaxy": the live render framed as a 4:5 poster. */
-export async function shareGalaxy(source: HTMLCanvasElement, lit: number, total: number) {
+export async function shareGalaxy(source: HTMLCanvasElement, lit: number, total: number, renderFrame?: () => void) {
   try {
     const W = 1080;
     const H = 1350;
@@ -15,6 +15,8 @@ export async function shareGalaxy(source: HTMLCanvasElement, lit: number, total:
     await document.fonts.load(`600 72px ${SERIF}`).catch(() => null);
     g.fillStyle = "#090c18";
     g.fillRect(0, 0, W, H);
+    // Render a fresh frame right before reading (preserveDrawingBuffer is false).
+    renderFrame?.();
     // Cover-fit the galaxy into the upper part of the poster.
     const box = { x: 0, y: 0, w: W, h: 1020 };
     const s = Math.max(box.w / source.width, box.h / source.height);
