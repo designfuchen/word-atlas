@@ -4887,7 +4887,7 @@
   "id": "line"
  },
  {
-  "w": "Mister",
+  "w": "Mr",
   "uk": "/ˈmɪstə/",
   "us": "/ˈmɪstɚ/",
   "senses": [
@@ -4899,22 +4899,22 @@
   ],
   "ex": [
    {
-    "en": "The children greeted their new neighbour as Mister Green.",
-    "zh": "孩子们称呼新邻居为格林先生，并向他问好。"
+    "en": "The children greeted their new neighbour, Mr Green.",
+    "zh": "孩子们向新邻居格林先生打招呼。"
    },
    {
-    "en": "In formal interviews, candidates may address a male interviewer as Mister followed by his surname.",
-    "zh": "在正式面试中，应聘者可以用Mister加姓氏来称呼男性面试官。"
+    "en": "The panel invited Mr Patel to explain how his proposal would improve local bus services.",
+    "zh": "小组请帕特尔先生说明他的方案将如何改善当地公交服务。"
    }
   ],
   "col": [
-   "Mister President｜总统先生",
-   "Mister Chairman｜主席先生"
+   "Mr President｜总统先生",
+   "Mr Chairman｜主席先生"
   ],
   "fam": [],
   "syn": [],
   "ant": [],
-  "tip": "通常写作Mr（美式Mr.），读Mister，后接姓氏。",
+  "tip": "Mr用在姓氏或全名前，美式通常写Mr.，读作mister。",
   "cefr": "A1",
   "topic": "daily",
   "note": "",
@@ -13854,7 +13854,7 @@
   "id": "singer"
  },
  {
-  "w": "TRUE",
+  "w": "true",
   "uk": "/truː/",
   "us": "/truː/",
   "senses": [
@@ -13876,11 +13876,11 @@
   ],
   "ex": [
    {
-    "en": "Is it TRUE that your cat can open doors?",
+    "en": "Is it true that your cat can open doors?",
     "zh": "你的猫会开门，这是真的吗？"
    },
    {
-    "en": "Students must assess whether online claims are TRUE before using them as evidence in academic essays.",
+    "en": "Students must assess whether online claims are true before using them as evidence in academic essays.",
     "zh": "学生在将网上的说法用作学术论文的论据之前，必须评估其是否属实。"
    }
   ],
@@ -17395,8 +17395,8 @@
   "senses": [
    {
     "pos": "adj.",
-    "zh": "灰色的；灰白的",
-    "en": "Having a colour between black and white."
+    "zh": "灰色的；灰白的；阴沉的",
+    "en": "Having a colour between black and white, or looking dark and gloomy."
    },
    {
     "pos": "n.",
@@ -17431,7 +17431,7 @@
   ],
   "syn": [],
   "ant": [],
-  "tip": "grey为英式拼写，gray为美式拼写。",
+  "tip": "英式多写grey，美式多写gray。可指灰色、阴沉，也可作动词表示头发变灰白。",
   "cefr": "A1",
   "topic": "daily",
   "note": "",
@@ -26279,7 +26279,7 @@
   "fam": [],
   "syn": [],
   "ant": [],
-  "tip": "长度单位英式写metre，美式写meter；复数metres。",
+  "tip": "长度单位「米」和诗歌格律的英式拼写是metre，美式写meter。测量仪表写meter。",
   "cefr": "A1",
   "topic": "science",
   "note": "",
@@ -39312,7 +39312,7 @@
    "coordinate"
   ],
   "ant": [],
-  "tip": "organise常见于英式英语；美式通常写organize。",
+  "tip": "英式常用organise，也用organize。美式用organize。",
   "cefr": "A2",
   "topic": "work",
   "note": "",
@@ -54844,14 +54844,14 @@
   "id": "professor"
  },
  {
-  "w": "headphone",
-  "uk": "/ˈhedfəʊn/",
-  "us": "/ˈhedfoʊn/",
+  "w": "headphones",
+  "uk": "/ˈhedfəʊnz/",
+  "us": "/ˈhedfoʊnz/",
   "senses": [
    {
     "pos": "n.",
-    "zh": "耳机的一个听筒",
-    "en": "one of two earpieces worn over the ears for listening"
+    "zh": "耳机；头戴式耳机",
+    "en": "A device worn over or in the ears for listening to sound."
    }
   ],
   "ex": [
@@ -54874,7 +54874,7 @@
    "earpiece"
   ],
   "ant": [],
-  "tip": "日常说耳机通常用复数headphones，一副用a pair of。",
+  "tip": "谈整副耳机通常用headphones，如a pair of headphones。单数headphone可以指单个听筒。",
   "cefr": "A2",
   "topic": "technology",
   "note": "",
@@ -55096,7 +55096,7 @@
   "id": "jazz"
  },
  {
-  "w": "kilogramme",
+  "w": "kilogram",
   "uk": "/ˈkɪləɡræm/",
   "us": "/ˈkɪləɡræm/",
   "senses": [
@@ -55108,18 +55108,18 @@
   ],
   "ex": [
    {
-    "en": "We bought a kilogramme of apples at the market.",
+    "en": "We bought a kilogram of apples at the market.",
     "zh": "我们在市场买了一公斤苹果。"
    },
    {
-    "en": "Producing a kilogramme of beef generally requires more water than producing the same weight of vegetables.",
+    "en": "Producing a kilogram of beef generally requires more water than producing the same weight of vegetables.",
     "zh": "生产一公斤牛肉通常比生产同等重量的蔬菜需要更多的水。"
    }
   ],
   "col": [
-   "a kilogramme of rice｜一公斤大米",
-   "half a kilogramme｜半公斤",
-   "per kilogramme｜每公斤"
+   "a kilogram of rice｜一公斤大米",
+   "half a kilogram｜半公斤",
+   "per kilogram｜每公斤"
   ],
   "fam": [],
   "syn": [
@@ -55127,7 +55127,7 @@
    "kilo"
   ],
   "ant": [],
-  "tip": "英式拼写变体；kilogram更常用，符号kg不加s。",
+  "tip": "kilogram是质量单位。也可见英式变体kilogramme，单位符号kg不加s。",
   "cefr": "A2",
   "topic": "daily",
   "note": "",
@@ -58168,7 +58168,7 @@
   "id": "careful"
  },
  {
-  "w": "FALSE",
+  "w": "false",
   "uk": "/fɔːls/",
   "us": "/fɔːls/",
   "senses": [
@@ -58190,11 +58190,11 @@
   ],
   "ex": [
    {
-    "en": "That rumour about our neighbour is completely FALSE.",
+    "en": "That rumour about our neighbour is completely false.",
     "zh": "那条关于我们邻居的传闻完全不实。"
    },
    {
-    "en": "Claims that all online information is reliable are FALSE, so students should learn to evaluate sources critically.",
+    "en": "Claims that all online information is reliable are false, so students should learn to evaluate sources critically.",
     "zh": "声称所有网络信息都可靠是错误的，因此学生应学会批判性地评估信息来源。"
    }
   ],
@@ -75660,8 +75660,8 @@
   "senses": [
    {
     "pos": "n.",
-    "zh": "练习；训练",
-    "en": "Repeated activity done to improve a skill."
+    "zh": "练习；训练；实践；实际应用",
+    "en": "Repeated training, or the use of knowledge or ideas in real situations."
    },
    {
     "pos": "n.",
@@ -75669,9 +75669,9 @@
     "en": "A usual or established way of doing something."
    },
    {
-    "pos": "n.",
-    "zh": "实践；实际应用",
-    "en": "The actual use of an idea, method, or skill."
+    "pos": "v.",
+    "zh": "练习；从事（专业工作）（美式）",
+    "en": "To do something repeatedly to improve a skill, or to work in a profession such as medicine or law."
    }
   ],
   "ex": [
@@ -75680,8 +75680,8 @@
     "zh": "每天练习让我弹吉他时更加自信。"
    },
    {
-    "en": "Schools should give students opportunities to put scientific knowledge into practice through experiments and practical projects.",
-    "zh": "学校应让学生有机会通过实验和实践项目，将科学知识付诸应用。"
+    "en": "Language learners can practice speaking regularly through short conversations with classmates.",
+    "zh": "语言学习者可以通过与同学进行简短对话来定期练习口语。"
    }
   ],
   "col": [
@@ -75697,7 +75697,7 @@
   ],
   "syn": [],
   "ant": [],
-  "tip": "英式名词用practice，动词用practise；美式均用practice。",
+  "tip": "practice在英美英语里都作名词，在美式英语里也作动词。英式动词写作practise。",
   "cefr": "A2",
   "topic": "education",
   "note": "",
@@ -316075,7 +316075,7 @@
   "id": "multifarious"
  },
  {
-  "w": "propellent",
+  "w": "propellant",
   "uk": "/prəˈpelənt/",
   "us": "/prəˈpelənt/",
   "senses": [
@@ -316092,29 +316092,28 @@
   ],
   "ex": [
    {
-    "en": "This spray can uses compressed air as its propellent.",
+    "en": "This spray can uses compressed air as its propellant.",
     "zh": "这个喷雾罐用压缩空气作喷射剂。"
    },
    {
-    "en": "Developing cleaner rocket propellents could reduce the environmental impact of the growing commercial space industry.",
+    "en": "Developing cleaner rocket propellants could reduce the environmental impact of the growing commercial space industry.",
     "zh": "开发更清洁的火箭推进剂有望减少不断发展的商业航天业对环境的影响。"
    }
   ],
   "col": [
-   "rocket propellent｜火箭推进剂",
-   "liquid propellent｜液体推进剂",
-   "propellent gas｜推进气体"
+   "rocket propellant｜火箭推进剂",
+   "liquid propellant｜液体推进剂",
+   "propellant gas｜推进气体"
   ],
   "fam": [
    "propel (v.)",
-   "propulsion (n.)",
-   "propellant (n.)"
+   "propulsion (n.)"
   ],
   "syn": [
    "propellant"
   ],
   "ant": [],
-  "tip": "是propellant的较少见拼写；写作优先用后者。",
+  "tip": "propellant指提供推进力或把内容物喷出的物质。较少见的拼法是propellent。",
   "cefr": "C2",
   "topic": "technology",
   "note": "",
