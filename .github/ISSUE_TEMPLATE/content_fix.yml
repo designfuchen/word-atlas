@@ -1,0 +1,60 @@
+name: 词条纠错 / Content fix
+description: 反馈词条释义、音标、例句、插画或录音错误 / Report a vocabulary or media error
+title: "[Content] "
+labels:
+  - content-error
+body:
+  - type: markdown
+    attributes:
+      value: |
+        词条纠错是对词光最有价值的贡献之一！请附上词条 ID 与可靠的词典或语料依据。
+
+  - type: input
+    id: word_id
+    attributes:
+      label: 词条 ID / Word ID
+      description: 可在 URL 或词卡中看到（如 `principle`、`day-off`）
+      placeholder: "principle"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: affected
+    attributes:
+      label: 问题位置 / Affected content
+      options:
+        - label: 中文 / 英文释义（senses）
+        - label: 音标（uk / us IPA）
+        - label: 例句或译文（ex）
+        - label: 搭配、词族、近反义词或提示（col / fam / syn / ant / tip）
+        - label: 词条插画（img / thumb）
+        - label: 英音 / 美音朗读（audio/uk, audio/us）
+        - label: 例句朗读（audio/ex, audio/ex2）
+
+  - type: textarea
+    id: correction
+    attributes:
+      label: 当前内容与修改建议 / Current content and suggested fix
+      placeholder: |
+        当前：……
+        建议改为：……
+    validations:
+      required: true
+
+  - type: textarea
+    id: reference
+    attributes:
+      label: 参考依据 / Reference
+      description: 请附权威词典（如 Cambridge、Oxford、Longman、Merriam-Webster）或其他可核实来源。
+    validations:
+      required: false
+
+  - type: dropdown
+    id: version
+    attributes:
+      label: 发现位置 / Source
+      options:
+        - GitHub 开源仓库（data/word-atlas.json 或 public/atlas/）
+        - 在线网站（0xlei.tech/words）
+    validations:
+      required: true

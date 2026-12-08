@@ -1,0 +1,73 @@
+name: 使用问题 / Bug report
+description: 反馈开源版代码或界面中的可复现问题 / Report a reproducible bug in the open-source edition
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请尽量提供清晰的复现步骤，方便定位问题。
+        请勿上传 API 密钥或包含私人学习数据的备份文件。
+        > 如涉及 **iOS App Store 版**（独立维护），请改用 [GitHub Discussions](https://github.com/designfuchen/word-atlas/discussions) 反馈。
+
+  - type: dropdown
+    id: edition
+    attributes:
+      label: 运行版本 / Edition
+      options:
+        - GitHub 开源版（本地运行 / 自托管）
+        - 在线预览网站（0xlei.tech/words）
+        - 其他派生版本 / Fork
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: 提交号或访问地址 / Commit SHA or URL
+      placeholder: "例如：4aa9d43 或 http://localhost:5188"
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述 / Description
+      description: 简述遇到了什么问题 / Briefly describe the bug.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      placeholder: |
+        1. 打开页面……
+        2. 点击……
+        3. 观察到……
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期与实际结果 / Expected vs actual behavior
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: 设备与浏览器 / Device & Browser
+      placeholder: "例如：macOS 15 + Chrome 134 / iPhone 15 + Safari"
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 截图或控制台日志 / Screenshots or console logs
+      description: 可选。切勿包含密钥或个人备份 JSON。
+    validations:
+      required: false

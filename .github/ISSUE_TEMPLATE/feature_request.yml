@@ -1,0 +1,43 @@
+name: 功能建议 / Feature request
+description: 提出新功能、学习体验或工具脚本改进想法 / Propose an enhancement or new feature
+title: "[Feature] "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        词光开源版坚持 **无账号、本地优先、无追踪、轻量零框架依赖** 的设计原则。
+        如果是开放式讨论或学习交流，也欢迎发到 [GitHub Discussions](https://github.com/designfuchen/word-atlas/discussions)。
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 使用场景与痛点 / Problem or motivation
+      description: 这个建议想解决什么学习或开发中的实际问题？
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望方案 / Proposed solution
+      description: 简述你希望看到的行为、交互或接口。
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 备选思路或参考 / Alternatives or examples
+      description: 可选。
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: 方向确认 / Scope check
+      options:
+        - label: 该建议符合「无账号、本地优先、无追踪」的项目方向
+          required: true

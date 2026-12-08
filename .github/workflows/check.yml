@@ -36,6 +36,9 @@ jobs:
       - name: Run unit tests
         run: npm test
 
+      - name: Run Python script unit tests
+        run: python3 -m unittest discover -s scripts -p "test_*.py" -v
+
       - name: Validate dataset and media
         run: npm run check:atlas
 
