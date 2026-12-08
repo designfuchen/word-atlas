@@ -19,6 +19,11 @@ export function Illustration({
   alt?: string;
 }) {
   const [state, setState] = useState<"loading" | "ok" | "error">("loading");
+  const [prevSrc, setPrevSrc] = useState(src);
+  if (src !== prevSrc) {
+    setPrevSrc(src);
+    setState("loading");
+  }
   const showImg = src && state !== "error";
   return (
     <figure className={`illo ${showImg && state === "ok" ? "is-loaded" : ""} ${className}`}>

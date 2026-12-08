@@ -1225,7 +1225,13 @@ code {
   padding: 26px var(--gutter) calc(28px + env(safe-area-inset-bottom));
   box-shadow: var(--shadow-lg);
   animation: sheet-up 0.42s var(--ease);
+}
+.sheet:focus:not(:focus-visible) {
   outline: none;
+}
+.sheet:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: -2px;
 }
 @keyframes sheet-up {
   from {
@@ -3804,7 +3810,14 @@ a:hover .mark-needle,
   width: 100%;
   height: 100%;
   touch-action: none;
+}
+.galaxy canvas:focus:not(:focus-visible) {
   outline: none;
+}
+.galaxy canvas:focus-visible {
+  outline: 2px solid #e8b65a;
+  outline-offset: -3px;
+  border-radius: var(--r-xl);
 }
 .galaxy-full {
   height: min(78vh, 820px);

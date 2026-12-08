@@ -1,5 +1,5 @@
 import { ArrowRight, Check, Lightbulb, RotateCcw, Share2, Volume2, X } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { prefetch, useAtlas, useEntry } from "../atlas/context";
 import type { Entry, WordRef } from "../atlas/types";
 import { play, stopAudio } from "../lib/audio";
@@ -13,11 +13,12 @@ import { Rating } from "../store/srs";
 import { store, useStore, type ActiveSession, type QuizKind, type Step } from "../store/store";
 import { EntryView, Highlight } from "../ui/EntryView";
 import { Illustration } from "../ui/Illustration";
-import { Galaxy } from "../galaxy/Galaxy";
 import { AmbiencePicker } from "../ui/Ambience";
 import { Ring } from "../ui/Ring";
 import { Speak } from "../ui/Speak";
 import { shareSession } from "../ui/shareSession";
+
+const Galaxy = lazy(() => import("../galaxy/Galaxy").then((m) => ({ default: m.Galaxy })));
 
 export function Learn() {
   const atlas = useAtlas();
@@ -394,7 +395,9 @@ function Summary({ session }: { session: ActiveSession }) {
     <div className="learn summary">
       <div className="summary-card">
         <div className="summary-sky">
-          <Galaxy mode="mini" highlight={words.map((w) => w.id)} ignite />
+          <Suspense fallback={<div className="galaxy galaxy-mini" aria-hidden="true" />}>
+            <Galaxy mode="mini" highlight={words.map((w) => w.id)} ignite />
+          </Suspense>
           <p>今天点亮了 {words.length} 颗星</p>
         </div>
         <p className="eyebrow">这一程结束了</p>

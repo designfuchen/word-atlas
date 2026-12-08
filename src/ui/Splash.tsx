@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { duck, playFile, preloadFiles } from "../lib/sound";
 import { dayKey, store } from "../store/store";
+import { SPLASH_SEEN_KEY } from "./splashState";
 
-const SEEN_KEY = "word-atlas:splash";
+export { shouldShowSplash } from "./splashState";
+
+const SEEN_KEY = SPLASH_SEEN_KEY;
 const PALETTE: [string, number][] = [
   ["243,236,223", 0.58],
   ["230,180,87", 0.16],
@@ -10,17 +13,6 @@ const PALETTE: [string, number][] = [
   ["151,184,142", 0.08],
   ["143,178,204", 0.06],
 ];
-
-export function shouldShowSplash() {
-  if (!store.get().settings.splash) return false;
-  const h = location.hash.replace(/^#\/?/, "");
-  if (h && !h.startsWith("?")) return false; // deep links go straight to content
-  try {
-    return localStorage.getItem(SEEN_KEY) !== dayKey();
-  } catch {
-    return true;
-  }
-}
 
 interface P {
   x: number;

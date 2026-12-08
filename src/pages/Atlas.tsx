@@ -1,6 +1,5 @@
 import { Grid3x3, List, Search, Sparkles, X } from "lucide-react";
-import { Galaxy } from "../galaxy/Galaxy";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useAtlas } from "../atlas/context";
 import type { WordRef } from "../atlas/types";
 import { morphFrom } from "../lib/motion";
@@ -10,6 +9,8 @@ import { useStore } from "../store/store";
 import { Illustration } from "../ui/Illustration";
 import { isChinese, matchSense, searchAtlas } from "../lib/search";
 import { Speak } from "../ui/Speak";
+
+const Galaxy = lazy(() => import("../galaxy/Galaxy").then((m) => ({ default: m.Galaxy })));
 
 type Status = "all" | "new" | "learning" | "mastered" | "saved";
 const STATUS: [Status, string][] = [
@@ -39,6 +40,7 @@ export function AtlasPage({
   const cards = useStore((s) => s.progress.cards);
   const bookmarks = useStore((s) => s.progress.bookmarks);
   const [q, setQ] = useState(route.q ?? "");
+  const deferredQ = useDeferredValue(q);
   const [status, setStatus] = useState<Status>("all");
   const [view, setViewState] = useState<View>(() =>
     route.view === "galaxy" || route.view === "list" || route.view === "grid"
@@ -77,7 +79,7 @@ export function AtlasPage({
     const saved = new Set(bookmarks);
     const ti = topic ? atlas.topics.findIndex((t) => t[0] === topic) : -1;
     const li = level ? atlas.cefr.indexOf(level) : -1;
-    const base = q.trim() ? searchAtlas(atlas, q, 5000) : atlas.words;
+    const base = deferredQ.trim() ? searchAtlas(atlas, deferredQ, 5000) : atlas.words;
     return base.filter((w) => {
       if (ti >= 0 && w.topic !== ti) return false;
       if (li >= 0 && w.cefr !== li) return false;
@@ -88,7 +90,7 @@ export function AtlasPage({
       if (status === "saved") return saved.has(w.id);
       return true;
     });
-  }, [atlas, q, topic, level, status, cards, bookmarks]);
+  }, [atlas, deferredQ, topic, level, status, cards, bookmarks]);
 
   const setFilter = (patch: Partial<Extract<Route, { page: "atlas" }>>) =>
     go({ page: "atlas", topic, level, view: route.view, ...patch }, null, true);
@@ -225,16 +227,18 @@ export function AtlasPage({
       </div>
 
       {view === "galaxy" ? (
-        <Galaxy mode="full" focus={q.trim() ? list[0]?.id : null} />
+        <Suspense fallback={<div className="galaxy galaxy-full" aria-busy="true" />}>
+          <Galaxy mode="full" focus={deferredQ.trim() ? list[0]?.id : null} />
+        </Suspense>
       ) : list.length === 0 ? (
         <div className="empty">
           <img src={`${import.meta.env.BASE_URL}brand/empty.webp`} alt="" />
           <p>这片星域还没有词。换个筛选条件试试。</p>
         </div>
       ) : view === "grid" ? (
-        <VirtualGrid items={list} cards={cards} query={q} />
+        <VirtualGrid items={list} cards={cards} query={deferredQ} />
       ) : (
-        <VirtualList items={list} cards={cards} query={q} />
+        <VirtualList items={list} cards={cards} query={deferredQ} />
       )}
     </div>
   );

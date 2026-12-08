@@ -1,16 +1,10 @@
 import { BookOpen, ChevronLeft, ChevronRight, Compass, Github, Keyboard, Moon, Search, Sun, User } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { AtlasContext, useAtlas, useEntry } from "./atlas/context";
 import { loadOpenAtlas, loadPrivateAtlas } from "./atlas/data";
 import type { Atlas } from "./atlas/types";
 import { REPO_URL } from "./config";
 import { closeWord, currentLocation, go, openWord, useLocation, type Route } from "./lib/router";
-import { AtlasPage } from "./pages/Atlas";
-import { About } from "./pages/About";
-import { Learn } from "./pages/Learn";
-import { Me } from "./pages/Me";
-import { Onboarding } from "./pages/Onboarding";
-import { Practice } from "./pages/Practice";
 import { Today } from "./pages/Today";
 import { cue } from "./lib/sound";
 import { store, useStore } from "./store/store";
@@ -19,8 +13,16 @@ import { AmbienceController, AmbiencePicker } from "./ui/Ambience";
 import { Logo } from "./ui/Logo";
 import { Palette } from "./ui/Palette";
 import { Sheet } from "./ui/Sheet";
-import { shouldShowSplash, Splash } from "./ui/Splash";
+import { shouldShowSplash } from "./ui/splashState";
 import { Toasts } from "./ui/Toast";
+
+const AtlasPage = lazy(() => import("./pages/Atlas").then((m) => ({ default: m.AtlasPage })));
+const About = lazy(() => import("./pages/About").then((m) => ({ default: m.About })));
+const Learn = lazy(() => import("./pages/Learn").then((m) => ({ default: m.Learn })));
+const Me = lazy(() => import("./pages/Me").then((m) => ({ default: m.Me })));
+const Onboarding = lazy(() => import("./pages/Onboarding").then((m) => ({ default: m.Onboarding })));
+const Practice = lazy(() => import("./pages/Practice").then((m) => ({ default: m.Practice })));
+const Splash = lazy(() => import("./ui/Splash").then((m) => ({ default: m.Splash })));
 
 const NAV: { page: Route["page"]; label: string; icon: typeof Compass }[] = [
   { page: "today", label: "今日", icon: Compass },
@@ -153,12 +155,20 @@ function Shell({ privateAvailable }: { privateAvailable: boolean }) {
       )}
 
       <main className="main" id="main">
-        {route.page === "today" && <Today />}
-        {route.page === "atlas" && <AtlasPage route={route} />}
-        {route.page === "learn" && <Learn />}
-        {route.page === "practice" && <Practice />}
-        {route.page === "me" && <Me privateAvailable={privateAvailable} />}
-        {route.page === "about" && <About />}
+        <Suspense
+          fallback={
+            <div className="boot" aria-busy="true">
+              <span className="spinner" />
+            </div>
+          }
+        >
+          {route.page === "today" && <Today paused={splash} />}
+          {route.page === "atlas" && <AtlasPage route={route} />}
+          {route.page === "learn" && <Learn />}
+          {route.page === "practice" && <Practice />}
+          {route.page === "me" && <Me privateAvailable={privateAvailable} />}
+          {route.page === "about" && <About />}
+        </Suspense>
       </main>
 
       {!focus && (
@@ -187,8 +197,16 @@ function Shell({ privateAvailable }: { privateAvailable: boolean }) {
 
       <WordSheet id={word} />
       <Palette open={palette} onClose={() => setPalette(false)} />
-      {!onboarded && route.page !== "about" && !splash && <Onboarding />}
-      {splash && <Splash onDone={() => setSplash(false)} />}
+      {!onboarded && route.page !== "about" && !splash && (
+        <Suspense fallback={null}>
+          <Onboarding />
+        </Suspense>
+      )}
+      {splash && (
+        <Suspense fallback={null}>
+          <Splash onDone={() => setSplash(false)} />
+        </Suspense>
+      )}
       <Toasts />
       <AmbienceController />
     </div>

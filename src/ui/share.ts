@@ -7,6 +7,7 @@ const SANS = '-apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei
 function loadImage(src: string) {
   return new Promise<HTMLImageElement>((resolve, reject) => {
     const img = new Image();
+    img.crossOrigin = "anonymous";
     img.onload = () => resolve(img);
     img.onerror = reject;
     img.src = src;
@@ -71,11 +72,11 @@ export async function renderWordCard(atlas: Atlas, e: Entry) {
   let y = pad + art * 0.78 + 120;
   ctx.fillStyle = "#1E2640";
   ctx.font = `600 ${e.w.length > 12 ? 92 : 120}px ${SERIF}`;
-  ctx.fillText(e.w, pad, y);
+  ctx.fillText(e.w, pad, y, art);
   y += 62;
   ctx.font = `400 34px ${SANS}`;
   ctx.fillStyle = "#6B6F80";
-  ctx.fillText([e.uk && `英 ${e.uk}`, e.us && e.us !== e.uk && `美 ${e.us}`].filter(Boolean).join("    "), pad, y);
+  ctx.fillText([e.uk && `英 ${e.uk}`, e.us && e.us !== e.uk && `美 ${e.us}`].filter(Boolean).join("    "), pad, y, art);
   y += 72;
   ctx.font = `600 40px ${SANS}`;
   ctx.fillStyle = "#1E2640";
@@ -86,7 +87,15 @@ export async function renderWordCard(atlas: Atlas, e: Entry) {
   const posW = ctx.measureText(s0.pos + "  ").width;
   ctx.fillStyle = "#1E2640";
   ctx.font = `600 40px ${SANS}`;
-  ctx.fillText(e.senses.slice(0, 2).map((s) => s.zh).join("；"), pad + posW, y);
+  ctx.fillText(
+    e.senses
+      .slice(0, 2)
+      .map((s) => s.zh)
+      .join("；"),
+    pad + posW,
+    y,
+    Math.max(120, art - posW),
+  );
   y += 76;
   if (e.ex[0]) {
     ctx.font = `italic 400 36px ${SERIF}`;

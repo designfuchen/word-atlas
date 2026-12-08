@@ -101,5 +101,15 @@ export default defineConfig({
   ],
   server: { port: 5188, strictPort: true },
   preview: { port: 5188, strictPort: true },
-  build: { chunkSizeWarningLimit: 600 },
+  build: {
+    chunkSizeWarningLimit: 600,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return "vendor-react";
+          if (/node_modules\/ts-fsrs\//.test(id)) return "vendor-fsrs";
+        },
+      },
+    },
+  },
 });

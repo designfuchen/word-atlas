@@ -1,6 +1,7 @@
-import { Download, RotateCcw, Upload } from "lucide-react";
+import { Download, FileSpreadsheet, RotateCcw, Upload } from "lucide-react";
 import { useMemo, useRef } from "react";
 import { useAtlas } from "../atlas/context";
+import { exportAnkiCsv } from "../store/anki";
 import { isMastered } from "../store/srs";
 import { dayKey, exportBackup, importBackup, resetProgress, store, useStore, type Settings } from "../store/store";
 import { toast } from "../ui/Toast";
@@ -41,6 +42,17 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
+  const downloadAnki = () => {
+    const { csv, count } = exportAnkiCsv(atlas, progress);
+    if (!count) return toast("还没有已学或收藏的词，先去学几个吧。", "warn");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `word-atlas-anki-${dayKey()}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast(`已导出 ${count} 个词（Anki CSV）`, "ok");
+  };
   const restore = async (f: File) => {
     if (f.size > 30 * 1024 * 1024) return toast("文件太大，不像是学习备份。", "warn");
     const r = importBackup(await f.text());
@@ -55,7 +67,7 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
         <h1 className="display">你的星空</h1>
       </header>
 
-      <section className="stat-strip">
+      <dl className="stat-strip">
         <div>
           <dt>连续学习</dt>
           <dd>
@@ -85,7 +97,7 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
             <small>分钟</small>
           </dd>
         </div>
-      </section>
+      </dl>
 
       <div className="me-grid">
         <section className="panel">
@@ -186,6 +198,9 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
           <div className="data-actions">
             <button className="btn btn-ghost" onClick={download}>
               <Download size={18} /> 导出备份
+            </button>
+            <button className="btn btn-ghost" onClick={downloadAnki}>
+              <FileSpreadsheet size={18} /> 导出 Anki CSV
             </button>
             <button className="btn btn-ghost" onClick={() => file.current?.click()}>
               <Upload size={18} /> 导入备份

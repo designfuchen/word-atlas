@@ -68,6 +68,8 @@ export interface Atlas {
   cefr: string[];
   words: WordRef[];
   byId: Map<string, WordRef>;
+  /** Lowercase headword -> WordRef for O(1) word-family lookups. */
+  byWord: Map<string, WordRef>;
   /** Loads full entries; chunked for the open atlas, in-memory for private sets. */
   entry: (id: string) => Promise<Entry>;
   peek: (id: string) => Entry | undefined;

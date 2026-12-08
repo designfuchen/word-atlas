@@ -1,5 +1,5 @@
 import { CornerDownLeft, Search } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import type { WordRef } from "../atlas/types";
 import { useAtlas } from "../atlas/context";
 import { isChinese, matchSense, searchAtlas } from "../lib/search";
@@ -9,12 +9,13 @@ import { Illustration } from "./Illustration";
 export function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
   const atlas = useAtlas();
   const [q, setQ] = useState("");
+  const deferredQ = useDeferredValue(q);
   const [sel, setSel] = useState(0);
   const input = useRef<HTMLInputElement>(null);
-  const results = useMemo(() => searchAtlas(atlas, q, 30), [atlas, q]);
+  const results = useMemo(() => searchAtlas(atlas, deferredQ, 30), [atlas, deferredQ]);
   // When a hit comes from a later sense (缠绕 on `wind`), show that sense, not
   // the first one — otherwise the result looks unrelated to what was typed.
-  const term = q.trim();
+  const term = deferredQ.trim();
   const gloss = (w: WordRef) => (isChinese(term) ? (matchSense(w, term)?.sense ?? w.zh) : w.zh);
   useEffect(() => {
     if (open) {
@@ -23,7 +24,7 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
       requestAnimationFrame(() => input.current?.focus());
     }
   }, [open]);
-  useEffect(() => setSel(0), [q]);
+  useEffect(() => setSel(0), [deferredQ]);
   if (!open) return null;
   const pick = (w: WordRef) => {
     onClose();
@@ -43,7 +44,7 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
               if (e.key === "Escape") onClose();
               if (e.key === "ArrowDown") {
                 e.preventDefault();
-                setSel((s) => Math.min(results.length - 1, s + 1));
+                setSel((s) => (results.length ? Math.min(results.length - 1, s + 1) : 0));
               }
               if (e.key === "ArrowUp") {
                 e.preventDefault();
@@ -77,7 +78,7 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
               {i === sel && <CornerDownLeft size={15} className="palette-enter" />}
             </li>
           ))}
-          {q && !results.length && <li className="palette-empty">没有找到「{q}」</li>}
+          {deferredQ && !results.length && <li className="palette-empty">没有找到「{deferredQ}」</li>}
           {!q && (
             <li className="palette-hint">
               {atlas.count.toLocaleString()} 个词条 · 支持英文前缀与全部中文义项搜索 · <kbd>↑</kbd>

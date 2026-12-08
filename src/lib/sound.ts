@@ -109,6 +109,7 @@ export async function cue(name: Cue) {
 
 let amb: { id: AmbienceId; src: AudioBufferSourceNode; gain: GainNode } | null = null;
 let ambVolume = 0.5;
+let ambToken = 0;
 let ducked = false;
 const level = () => ambVolume * (ducked ? 0.35 : 1) * 0.9;
 
@@ -122,9 +123,11 @@ function fadeTo(g: GainNode, v: number, seconds: number) {
 export async function setAmbience(id: AmbienceId | null, volume = ambVolume) {
   ambVolume = volume;
   if (amb && amb.id === id) {
+    ambToken++;
     fadeTo(amb.gain, level(), 0.4);
     return;
   }
+  const mine = ++ambToken;
   const old = amb;
   amb = null;
   if (old) {
@@ -135,7 +138,7 @@ export async function setAmbience(id: AmbienceId | null, volume = ambVolume) {
   const c = audio();
   if (!c || !master) return;
   const buf = await load(`amb-${id}.mp3`);
-  if (!buf || amb) return;
+  if (!buf || mine !== ambToken) return;
   const src = c.createBufferSource();
   src.buffer = buf;
   src.loop = true;

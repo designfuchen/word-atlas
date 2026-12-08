@@ -61,7 +61,7 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
   const exUrls = [atlas.audio(entry, "ex"), atlas.audio(entry, "ex2")];
   const famLinks = entry.fam.map((f) => {
     const w = f.replace(/\s*\(.*\)\s*$/, "").trim().toLowerCase();
-    const hit = atlas.words.find((x) => x.word.toLowerCase() === w);
+    const hit = atlas.byWord.get(w);
     return { label: f, id: hit?.id };
   });
   const status = card ? (isMastered(card) ? "已掌握" : "学习中") : null;

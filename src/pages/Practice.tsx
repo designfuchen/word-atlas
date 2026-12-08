@@ -127,6 +127,8 @@ function TypingRound({ mode, entries, onExit, onAgain }: { mode: Mode; entries: 
   const itemRef = useRef({ typed: 0, correct: 0 });
   const skipped = useRef(0);
   const locked = useRef(false);
+  const advancingRef = useRef(false);
+  const advanceTimer = useRef<number | null>(null);
   const noteTimer = useRef<number | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const e = entries[i];
@@ -139,6 +141,7 @@ function TypingRound({ mode, entries, onExit, onAgain }: { mode: Mode; entries: 
     started.current = null;
     itemRef.current = { typed: 0, correct: 0 };
     locked.current = false;
+    advancingRef.current = false;
     input.current?.focus();
     if (mode === "dictation") void play(atlas.audio(e, "ex"), e.ex[0].en, settings.accent);
     if (mode === "word" && settings.autoplay) void play(atlas.audio(e, settings.accent), e.w, settings.accent);
@@ -147,6 +150,7 @@ function TypingRound({ mode, entries, onExit, onAgain }: { mode: Mode; entries: 
   useEffect(
     () => () => {
       if (noteTimer.current) window.clearTimeout(noteTimer.current);
+      if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
     },
     [],
   );
@@ -158,7 +162,7 @@ function TypingRound({ mode, entries, onExit, onAgain }: { mode: Mode; entries: 
   };
 
   const onChange = (next: string) => {
-    if (done || revealed || locked.current) return;
+    if (done || revealed || locked.current || advancingRef.current) return;
     if (started.current === null && next) started.current = performance.now();
     const d = typingDelta(value, next, target);
     if (settings.sfx && d.total > 0) void cue("key");
@@ -171,16 +175,24 @@ function TypingRound({ mode, entries, onExit, onAgain }: { mode: Mode; entries: 
   };
 
   const advance = () => {
+    if (advancingRef.current) return;
+    advancingRef.current = true;
     if (i + 1 >= entries.length) {
       setDone(true);
       const nt = totalsRef.current;
       const m = typingMetrics(nt.correct, nt.typed, nt.accepted, nt.ms);
       store.progress((p) => ({ ...p, typing: [...p.typing, { at: Date.now(), mode, items: entries.length, wpm: m.wpm, accuracy: m.accuracy }].slice(-500) }));
-    } else window.setTimeout(() => setI(i + 1), 260);
+    } else {
+      if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
+      advanceTimer.current = window.setTimeout(() => {
+        advanceTimer.current = null;
+        setI((prev) => prev + 1);
+      }, 260);
+    }
   };
 
   const finishItem = (final: string) => {
-    if (locked.current) return;
+    if (locked.current || advancingRef.current) return;
     locked.current = true;
     const ms = started.current ? performance.now() - started.current : 0;
     const exact = same(final.trimEnd(), target);
@@ -205,7 +217,7 @@ function TypingRound({ mode, entries, onExit, onAgain }: { mode: Mode; entries: 
   };
 
   const skipItem = () => {
-    if (locked.current) return;
+    if (locked.current || advancingRef.current) return;
     locked.current = true;
     skipped.current += 1;
     // A revealed item is an attempt the learner could not produce, so it has to
@@ -224,7 +236,7 @@ function TypingRound({ mode, entries, onExit, onAgain }: { mode: Mode; entries: 
     // Some Android IMEs report the action key only through keyCode.
     if (ev.key !== "Enter" && ev.keyCode !== 13) return;
     ev.preventDefault();
-    if (done || locked.current) return;
+    if (done || locked.current || advancingRef.current) return;
     if (revealed) skipItem();
     else if (fits(value)) finishItem(value);
     else reveal();
