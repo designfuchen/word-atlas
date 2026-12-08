@@ -11,6 +11,7 @@ export function Speak({
   rate = 1,
   className = "",
   kbd,
+  onPlay,
 }: {
   url: string | null;
   text: string;
@@ -20,10 +21,12 @@ export function Speak({
   rate?: number;
   className?: string;
   kbd?: string;
+  onPlay?: () => void;
 }) {
   const [on, setOn] = useState(false);
   const run = async (e: React.MouseEvent) => {
     e.stopPropagation();
+    onPlay?.();
     setOn(true);
     try {
       await play(url, text, accent, rate);
