@@ -7,6 +7,7 @@ import { burst } from "../lib/burst";
 import { cue } from "../lib/sound";
 import { go } from "../lib/router";
 import { gap, normalize } from "../lib/text";
+import { clampSpellInput } from "../lib/typing";
 import { answer, advance, buildSession, gradeFor, sessionStats } from "../store/session";
 import { Rating } from "../store/srs";
 import { store, useStore, type ActiveSession, type QuizKind, type Step } from "../store/store";
@@ -290,6 +291,7 @@ function SpellInput({ entry, pending, hints, inputRef, onHint, onSubmit }: { ent
     input.current?.focus();
   }, [hints]); // eslint-disable-line react-hooks/exhaustive-deps
   const shown = pending ? pending.value : value;
+  const shownChars = Array.from(shown);
   return (
     <form
       className="spell"
@@ -300,10 +302,10 @@ function SpellInput({ entry, pending, hints, inputRef, onHint, onSubmit }: { ent
     >
       <div className="slots" aria-hidden="true" onClick={() => input.current?.focus()}>
         {Array.from(target).map((ch, i) => {
-          const typed = shown[i];
+          const typed = shownChars[i];
           const ok = typed !== undefined && typed.toLowerCase() === ch.toLowerCase();
           return (
-            <span key={i} className={`slot ${ch === " " ? "slot-space" : ""} ${typed !== undefined ? (pending ? (ok ? "is-ok" : "is-bad") : "is-filled") : ""} ${!pending && i === shown.length ? "is-caret" : ""}`}>
+            <span key={i} className={`slot ${ch === " " ? "slot-space" : ""} ${typed !== undefined ? (pending ? (ok ? "is-ok" : "is-bad") : "is-filled") : ""} ${!pending && i === shownChars.length ? "is-caret" : ""}`}>
               {pending && !pending.correct ? ch : typed ?? ""}
             </span>
           );
@@ -313,7 +315,7 @@ function SpellInput({ entry, pending, hints, inputRef, onHint, onSubmit }: { ent
         ref={input}
         className="spell-input"
         value={shown}
-        onChange={(e) => !pending && setValue(e.target.value.slice(0, target.length + 6))}
+        onChange={(e) => !pending && setValue(clampSpellInput(e.target.value, target))}
         autoFocus
         autoCapitalize="off"
         autoCorrect="off"
