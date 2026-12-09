@@ -1,6 +1,6 @@
 import { AudioLines, Check, CloudRain, Coffee, Flame, Sailboat, Sparkles, Trees, VolumeX, Waves } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { AMBIENCE, primeCues, setAmbience, type AmbienceId } from "../lib/sound";
+import { AMBIENCE, setAmbience, type AmbienceId } from "../lib/sound";
 import { store, useStore } from "../store/store";
 
 const ICONS: Record<AmbienceId, typeof CloudRain> = { stars: Sparkles, rain: CloudRain, sea: Waves, forest: Trees, fire: Flame, voyage: Sailboat, cafe: Coffee };
@@ -10,11 +10,9 @@ export function AmbienceController() {
   const ambience = useStore((s) => s.settings.ambience);
   const volume = useStore((s) => s.settings.ambienceVolume);
   const [armed, setArmed] = useState(false);
+  const started = useRef(false);
   useEffect(() => {
-    const arm = () => {
-      primeCues();
-      setArmed(true);
-    };
+    const arm = () => setArmed(true);
     window.addEventListener("pointerdown", arm, { once: true });
     window.addEventListener("keydown", arm, { once: true });
     return () => {
@@ -23,7 +21,14 @@ export function AmbienceController() {
     };
   }, []);
   useEffect(() => {
-    if (armed) void setAmbience(ambience === "off" ? null : ambience, volume);
+    if (!armed) return;
+    if (ambience !== "off") {
+      started.current = true;
+      void setAmbience(ambience, volume);
+    } else if (started.current) {
+      started.current = false;
+      void setAmbience(null, volume);
+    }
   }, [armed, ambience, volume]);
   return null;
 }

@@ -2,11 +2,12 @@ import type { Atlas, WordRef } from "../atlas/types";
 import { MEDIA } from "../atlas/types";
 import { hashSeed, normalize, shuffle } from "../lib/text";
 import { isMastered, review, Rating, type Grade } from "./srs";
-import { bumpDay, dayKey, store, type ActiveSession, type Progress, type QuizKind, type Settings, type Step } from "./store";
+import { bumpDay, dayKey, REVLOG_MAX, store, type ActiveSession, type Progress, type QuizKind, type Settings, type Step } from "./store";
 
 export function dueIds(p: Progress, now = Date.now()) {
+  const known = p.known?.length ? new Set(p.known) : null;
   return Object.entries(p.cards)
-    .filter(([, c]) => c.due <= now)
+    .filter(([id, c]) => c.due <= now && !known?.has(id))
     .sort((a, b) => a[1].due - b[1].due)
     .map(([id]) => id);
 }
@@ -18,10 +19,13 @@ export function newToday(p: Progress, now = Date.now()) {
 /** Next unseen words along the learning path, starting at the learner's level. */
 export function nextNew(atlas: Atlas, p: Progress, settings: Settings, count: number) {
   const out: string[] = [];
+  const picked = new Set<string>();
+  const known = p.known?.length ? new Set(p.known) : null;
   const pass = (from: number) => {
     for (const w of atlas.words) {
       if (out.length >= count) return;
-      if (w.cefr < from || p.cards[w.id] || out.includes(w.id)) continue;
+      if (w.cefr < from || p.cards[w.id] || known?.has(w.id) || picked.has(w.id)) continue;
+      picked.add(w.id);
       out.push(w.id);
     }
   };
@@ -194,11 +198,14 @@ export function answer(atlas: Atlas, step: Step & { kind: QuizKind }, correct: b
     let next: Progress = { ...p, session: { ...sess, pending: { correct, value } } };
     const first = !(step.id in sess.graded) && !step.retry;
     if (first) {
+      const now = Date.now();
+      const revlog = [...(next.revlog ?? []), { id: step.id, g: grade, at: now }].slice(-REVLOG_MAX);
       next = {
         ...next,
-        cards: { ...next.cards, [step.id]: review(p.cards[step.id], grade, Date.now(), settings.retention) },
+        cards: { ...next.cards, [step.id]: review(p.cards[step.id], grade, now, settings.retention) },
         session: { ...next.session!, graded: { ...sess.graded, [step.id]: grade } },
         mistakes: correct ? next.mistakes : [step.id, ...next.mistakes.filter((x) => x !== step.id)].slice(0, 300),
+        revlog,
       };
       next = bumpDay(next, { r: 1, c: correct ? 1 : 0, n: sess.newIds.includes(step.id) ? 1 : 0 });
     }

@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Atlas, WordRef } from "../atlas/types";
-import { applySpellSetting, buildSession, distractors, sanitizeSession, todayPlan } from "./session";
-import type { CardState } from "./srs";
-import { defaultSettings, emptyProgress, type ActiveSession, type Progress } from "./store";
+import { answer, applySpellSetting, buildSession, distractors, dueIds, nextNew, sanitizeSession, todayPlan } from "./session";
+import { Rating, type CardState, type Grade } from "./srs";
+import { defaultSettings, emptyProgress, REVLOG_MAX, store, type ActiveSession, type Progress } from "./store";
 
 let n = 0;
 const w = (word: string, zh: string, media = 0): WordRef => ({
@@ -228,5 +228,94 @@ test("sanitizeSession drops removed word IDs, adjusts index/pending, and returns
     steps: [{ id: "gone", kind: "intro" }],
   });
   assert.equal(empty, null);
+});
+
+test("manually marked known words are skipped by nextNew and dueIds, while FSRS mastered cards stay due", () => {
+  const knownNew = w("lantern", "n. 灯笼");
+  const fresh = w("meadow", "n. 草地");
+  const knownDue = w("nebula", "n. 星云");
+  const masteredDue = w("orchard", "n. 果园");
+  const atlas = atlasOf([knownNew, fresh, knownDue, masteredDue]);
+  const now = 1_700_000_000_000;
+
+  const p: Progress = {
+    ...emptyProgress("test"),
+    known: [knownNew.id, knownDue.id],
+    cards: {
+      [knownDue.id]: dueCard(now - 60_000),
+      // FSRS auto-graduated / mastered card (s >= 21, st === 2) that is due again: MUST remain due!
+      [masteredDue.id]: { ...dueCard(now - 30_000), s: 35, st: 2 },
+    },
+  };
+
+  assert.deepEqual(nextNew(atlas, p, defaultSettings, 5), [fresh.id], "nextNew excludes manually known words");
+  assert.deepEqual(dueIds(p, now), [masteredDue.id], "dueIds excludes manually known words but keeps FSRS mastered cards");
+
+  const plan = todayPlan(atlas, p, defaultSettings, now);
+  assert.deepEqual(plan.fresh, [fresh.id]);
+  assert.deepEqual(plan.due, [masteredDue.id]);
+});
+
+test("answer records first-attempt grades into revlog, skips retries, and caps at 5000", () => {
+  const a = w("prism", "n. 棱镜");
+  const b = w("quartz", "n. 石英");
+  const c = w("ripple", "n. 涟漪");
+  const d = w("summit", "n. 顶峰");
+  const atlas = atlasOf([a, b, c, d]);
+
+  const step1 = { id: a.id, kind: "meaning" as const, options: [a.id, b.id, c.id, d.id] };
+  const step2 = { id: b.id, kind: "meaning" as const, options: [b.id, a.id, c.id, d.id] };
+  const retryStep = { id: b.id, kind: "listen" as const, retry: true, options: [b.id, a.id, c.id, d.id] };
+
+  store.progress(() => ({
+    ...emptyProgress("test-revlog"),
+    session: {
+      id: "s-rev",
+      started: 1000,
+      index: 0,
+      graded: {},
+      newIds: [a.id, b.id],
+      reviewIds: [],
+      steps: [step1, step2],
+    },
+  }));
+
+  const before = Date.now();
+  answer(atlas, step1, true, Rating.Good, a.id);
+  answer(atlas, step2, false, Rating.Again, c.id);
+  // Retry for b must NOT append a second revlog entry
+  answer(atlas, retryStep, true, Rating.Good, b.id);
+  const after = Date.now();
+
+  const log = store.get().progress.revlog ?? [];
+  assert.equal(log.length, 2, "only first attempts are recorded in revlog");
+  assert.equal(log[0].id, a.id);
+  assert.equal(log[0].g, Rating.Good);
+  assert.ok(log[0].at >= before && log[0].at <= after);
+  assert.equal(log[1].id, b.id);
+  assert.equal(log[1].g, Rating.Again);
+
+  // Cap at REVLOG_MAX (5000)
+  const fullLog = Array.from({ length: REVLOG_MAX }, (_, i) => ({ id: `old${i}`, g: Rating.Good as Grade, at: i + 1 }));
+  const step3 = { id: c.id, kind: "meaning" as const, options: [c.id, a.id, b.id, d.id] };
+  store.progress((p) => ({
+    ...p,
+    revlog: fullLog,
+    session: {
+      id: "s-cap",
+      started: 2000,
+      index: 0,
+      graded: {},
+      newIds: [c.id],
+      reviewIds: [],
+      steps: [step3],
+    },
+  }));
+  answer(atlas, step3, true, Rating.Easy, c.id);
+  const capped = store.get().progress.revlog ?? [];
+  assert.equal(capped.length, REVLOG_MAX);
+  assert.equal(capped[0].id, "old1", "oldest entry evicted when cap exceeded");
+  assert.equal(capped[REVLOG_MAX - 1].id, c.id);
+  assert.equal(capped[REVLOG_MAX - 1].g, Rating.Easy);
 });
 
