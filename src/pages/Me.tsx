@@ -4,8 +4,11 @@ import { useAtlas } from "../atlas/context";
 import { exportAnkiCsv } from "../store/anki";
 import { applySpellSetting } from "../store/session";
 import { isMastered } from "../store/srs";
-import { dayKey, exportBackup, importBackup, resetProgress, store, useStore, type Settings } from "../store/store";
+import { clearKnown, dayKey, exportBackup, importBackup, resetProgress, store, useStore, type Settings } from "../store/store";
+import { Heatmap } from "../ui/Heatmap";
+import { OfflinePacks } from "../ui/OfflinePacks";
 import { toast } from "../ui/Toast";
+import "../styles/me-extras.css";
 import { streakOf } from "./Today";
 
 export function Me({ privateAvailable }: { privateAvailable: boolean }) {
@@ -106,13 +109,11 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
         </div>
       </dl>
 
-      <div className="me-grid">
-        <section className="panel">
-          <h3 className="eyebrow">过去 20 周</h3>
-          <Heatmap days={progress.days} />
-          <p className="muted">一格是一天，颜色越深，那天答得越多。「长期记住」指记忆稳定度超过 21 天。</p>
-        </section>
+      <section className="panel starlight-panel">
+        <Heatmap days={progress.days} />
+      </section>
 
+      <div className="me-grid">
         <section className="panel">
           <h3 className="eyebrow">未来 7 天的复习量</h3>
           <ol className="forecast">
@@ -238,7 +239,7 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
         </section>
 
         <section className="panel">
-          <h3 className="eyebrow">数据</h3>
+          <h3 className="eyebrow">数据与离线</h3>
           <p className="muted">进度只存在这台设备的浏览器里：没有账号，没有服务器。换设备时，导出备份再导入即可。</p>
           {saveError && <p className="warn-text">浏览器拒绝保存（可能是隐私模式或空间已满）。请尽快导出备份。</p>}
           <div className="data-actions">
@@ -264,6 +265,27 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
               <RotateCcw size={18} /> 清空记录
             </button>
           </div>
+          {(progress.known?.length ?? 0) > 0 && (
+            <div className="known-row">
+              <span>
+                手动标熟：<b>{progress.known!.length}</b> 词
+              </span>
+              <button
+                type="button"
+                className="btn btn-ghost known-row-btn"
+                onClick={() => {
+                  const count = progress.known?.length ?? 0;
+                  if (confirm(`确定将这 ${count} 个手动标熟的词全部恢复为待学？`)) {
+                    clearKnown();
+                    toast("已全部恢复为待学", "ok");
+                  }
+                }}
+              >
+                全部恢复待学
+              </button>
+            </div>
+          )}
+          <OfflinePacks />
         </section>
       </div>
     </div>
@@ -289,27 +311,5 @@ function Toggle({ label, on, set }: { label: string; on: boolean; set: (v: boole
       <input type="checkbox" role="switch" checked={on} onChange={(e) => set(e.target.checked)} />
       <span className="switch" aria-hidden="true" />
     </label>
-  );
-}
-
-function Heatmap({ days }: { days: Record<string, { r: number }> }) {
-  const weeks = 20;
-  const end = new Date();
-  const start = new Date();
-  start.setDate(end.getDate() - (weeks * 7 - 1) - end.getDay());
-  const cells: { k: string; v: number; future: boolean }[] = [];
-  const d = new Date(start);
-  for (let i = 0; i < (weeks + 1) * 7; i++) {
-    const k = dayKey(d);
-    cells.push({ k, v: days[k]?.r ?? 0, future: d > end });
-    d.setDate(d.getDate() + 1);
-  }
-  const lvl = (v: number) => (v === 0 ? 0 : v < 10 ? 1 : v < 25 ? 2 : v < 50 ? 3 : 4);
-  return (
-    <div className="heatmap" role="img" aria-label="学习热力图">
-      {cells.map((c) => (
-        <span key={c.k} className={`h${c.future ? "x" : lvl(c.v)}`} title={`${c.k} · ${c.v} 题`} />
-      ))}
-    </div>
   );
 }

@@ -1,4 +1,4 @@
-import { Headphones, Keyboard, RotateCcw, Type } from "lucide-react";
+import { Delete, Eraser, Headphones, Keyboard, RotateCcw, Type } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { prefetch, useAtlas } from "../atlas/context";
 import type { Entry } from "../atlas/types";
@@ -11,6 +11,7 @@ import { clean, correctCharacterCount, practiceBatch, same, typingDelta, typingM
 import { store, useStore } from "../store/store";
 import { AmbiencePicker } from "../ui/Ambience";
 import { Illustration } from "../ui/Illustration";
+import "../styles/me-extras.css";
 
 type Mode = "word" | "sentence" | "dictation";
 type Source = "recent" | "mistakes" | "saved" | "path";
@@ -233,7 +234,42 @@ function TypingRound({ mode, entries, onExit, onAgain }: { mode: Mode; entries: 
     advance();
   };
 
+  const replayAudio = () => {
+    if (mode === "word") void play(atlas.audio(e, settings.accent), e.w, settings.accent);
+    else void play(atlas.audio(e, "ex"), e.ex[0].en, settings.accent);
+  };
+
+  const deleteLastWord = () => {
+    if (done || revealed || locked.current || advancingRef.current || !value) return;
+    const next = value.replace(/\s+$/, "").replace(/\S+$/, "");
+    onChange(next);
+    requestAnimationFrame(() => input.current?.focus());
+  };
+
+  const clearTyped = () => {
+    if (done || revealed || locked.current || advancingRef.current || !value) return;
+    onChange("");
+    requestAnimationFrame(() => input.current?.focus());
+  };
+
   const onKeyDown = (ev: KeyboardEvent<HTMLInputElement>) => {
+    if (ev.key === "Tab" && !ev.shiftKey && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+      ev.preventDefault();
+      if (!done) replayAudio();
+      return;
+    }
+    if (ev.key === "Escape") {
+      if (!done && !revealed && value) {
+        ev.preventDefault();
+        clearTyped();
+      }
+      return;
+    }
+    if ((ev.ctrlKey || ev.altKey) && ev.key === "Backspace") {
+      ev.preventDefault();
+      deleteLastWord();
+      return;
+    }
     // Some Android IMEs report the action key only through keyCode.
     if (ev.key !== "Enter" && ev.keyCode !== 13) return;
     ev.preventDefault();
@@ -342,6 +378,35 @@ function TypingRound({ mode, entries, onExit, onAgain }: { mode: Mode; entries: 
             {note}
           </p>
         )}
+        <div className="typing-edit-bar" aria-label="快捷编辑">
+          <button
+            type="button"
+            className="typing-edit-btn"
+            disabled={revealed || !value}
+            onMouseDown={(ev) => ev.preventDefault()}
+            onClick={(ev) => {
+              ev.stopPropagation();
+              deleteLastWord();
+            }}
+          >
+            <Delete size={14} aria-hidden="true" /> 回删一词
+          </button>
+          <button
+            type="button"
+            className="typing-edit-btn"
+            disabled={revealed || !value}
+            onMouseDown={(ev) => ev.preventDefault()}
+            onClick={(ev) => {
+              ev.stopPropagation();
+              clearTyped();
+            }}
+          >
+            <Eraser size={14} aria-hidden="true" /> 清空重打
+          </button>
+          <span className="typing-shortcuts">
+            <kbd>Ctrl+Backspace</kbd> 删词 · <kbd>Tab</kbd> 重听 · <kbd>Esc</kbd> 清空
+          </span>
+        </div>
         <p className="muted typing-help">
           {revealed ? (
             <>
