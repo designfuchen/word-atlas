@@ -1,14 +1,24 @@
-import { Bookmark, BookmarkCheck, Lightbulb, Share2 } from "lucide-react";
+import {
+  Bookmark,
+  BookmarkCheck,
+  CheckCircle2,
+  Lightbulb,
+  Share2,
+} from "lucide-react";
+import { useEffect } from "react";
 import type { Entry, WordRef } from "../atlas/types";
 import { useAtlas } from "../atlas/context";
 import { splitHighlight, splitPair } from "../lib/text";
 import { formatInterval, isMastered } from "../store/srs";
-import { toggleBookmark, useStore } from "../store/store";
+import { isKnown, toggleBookmark, toggleKnown, useStore } from "../store/store";
 import { Illustration } from "./Illustration";
 import { Speak } from "./Speak";
 import { shareWord } from "./share";
+import { toast } from "./Toast";
 import { openWord } from "../lib/router";
 import { InteractiveSentence } from "./WordLookup";
+
+const DEFAULT_TITLE = "词光 Word Atlas · 一词一画，点亮雅思";
 
 export function Highlight({ text, word }: { text: string; word: string }) {
   const parts = splitHighlight(text, word);
@@ -75,7 +85,20 @@ export function EntryView({
   const ref = atlas.byId.get(entry.id);
   const card = useStore((s) => s.progress.cards[entry.id]);
   const saved = useStore((s) => s.progress.bookmarks.includes(entry.id));
+  const known = useStore((s) => isKnown(s.progress, entry.id));
   const accent = useStore((s) => s.settings.accent);
+  const firstZh = entry.senses[0]?.zh ?? "";
+
+  useEffect(() => {
+    if (mode !== "detail" || typeof document === "undefined") return;
+    document.title = firstZh
+      ? `${entry.w} (${firstZh}) · 词光 Word Atlas`
+      : `${entry.w} · 词光 Word Atlas`;
+    return () => {
+      document.title = DEFAULT_TITLE;
+    };
+  }, [mode, entry.w, firstZh]);
+
   const topicIdx = atlas.topics.findIndex((t) => t[0] === entry.topic);
   const topic = atlas.topics[topicIdx];
   const exUrls = [atlas.audio(entry, "ex"), atlas.audio(entry, "ex2")];
@@ -94,7 +117,24 @@ export function EntryView({
   const famLinks = entry.fam.map(lookupRelation);
   const synLinks = entry.syn.map(lookupRelation);
   const antLinks = entry.ant.map(lookupRelation);
-  const status = card ? (isMastered(card) ? "已掌握" : "学习中") : null;
+  const status = known
+    ? "已标熟"
+    : card
+      ? isMastered(card)
+        ? "已掌握"
+        : "学习中"
+      : null;
+
+  const handleToggleKnown = () => {
+    const next = !known;
+    toggleKnown(entry.id);
+    toast(
+      next
+        ? `已标熟「${entry.w}」，后续学习将跳过`
+        : `已取消「${entry.w}」标熟`,
+      next ? "ok" : "info",
+    );
+  };
 
   return (
     <article className={`entry entry-${mode}`}>
@@ -116,7 +156,13 @@ export function EntryView({
             {topic && <span className="chip">{topic[1]}</span>}
             {status && (
               <span
-                className={`chip chip-status ${status === "已掌握" ? "is-done" : ""}`}
+                className={`chip chip-status ${
+                  status === "已标熟"
+                    ? "is-known"
+                    : status === "已掌握"
+                      ? "is-done"
+                      : ""
+                }`}
               >
                 {status}
               </span>
@@ -125,6 +171,17 @@ export function EntryView({
           {mode === "detail" && (
             <div className="entry-actions">
               <button
+                type="button"
+                className={`icon-btn known-btn ${known ? "is-on" : ""}`}
+                onClick={handleToggleKnown}
+                aria-pressed={known}
+                aria-label={known ? "取消标熟" : "标记为早就认识（跳过学习）"}
+                title={known ? "取消标熟" : "标记为早就认识（跳过学习）"}
+              >
+                <CheckCircle2 size={19} />
+              </button>
+              <button
+                type="button"
                 className={`icon-btn ${saved ? "is-on" : ""}`}
                 onClick={() => toggleBookmark(entry.id)}
                 aria-pressed={saved}
@@ -134,6 +191,7 @@ export function EntryView({
                 {saved ? <BookmarkCheck size={19} /> : <Bookmark size={19} />}
               </button>
               <button
+                type="button"
                 className="icon-btn"
                 onClick={() => shareWord(atlas, entry)}
                 aria-label="生成分享卡片"
