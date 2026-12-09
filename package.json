@@ -9,6 +9,7 @@
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --import tsx --test src/**/*.test.ts",
     "test:py": "python3 -m unittest discover -s scripts -p 'test_*.py' -v",
+    "test:e2e": "node e2e/smoke.spec.mjs",
     "check:atlas": "node scripts/check-atlas.mjs",
     "build:atlas": "python3 scripts/atlas/build_atlas.py",
     "render:cards": "node scripts/render-cards.mjs",
