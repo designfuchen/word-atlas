@@ -1,5 +1,5 @@
 import { ArrowRight, Flame, Keyboard, Sparkles } from "lucide-react";
-import { lazy, Suspense, useEffect, useMemo } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { prefetch, useAtlas, useEntry } from "../atlas/context";
 import { go, openWord } from "../lib/router";
 import { cue } from "../lib/sound";
@@ -38,7 +38,20 @@ export function Today({ paused = false }: { paused?: boolean }) {
   const atlas = useAtlas();
   const progress = useStore((s) => s.progress);
   const settings = useStore((s) => s.settings);
-  const plan = useMemo(() => todayPlan(atlas, progress, settings), [atlas, progress, settings]);
+  const [tick, setTick] = useState(() => Date.now());
+  useEffect(() => {
+    const refresh = () => setTick(Date.now());
+    const id = window.setInterval(refresh, 60_000);
+    const onVis = () => {
+      if (document.visibilityState === "visible") refresh();
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, []);
+  const plan = useMemo(() => todayPlan(atlas, progress, settings, tick), [atlas, progress, settings, tick]);
   // Warm the first cards of today's journey so the session opens instantly.
   const firstIds = [...plan.due.slice(0, 4), ...plan.fresh.slice(0, 6)].join(",");
   useEffect(() => {
@@ -46,17 +59,22 @@ export function Today({ paused = false }: { paused?: boolean }) {
     const t = window.setTimeout(() => void prefetch(atlas, ids), 800);
     return () => window.clearTimeout(t);
   }, [atlas, firstIds]);
-  const now = new Date();
-  const today = progress.days[dayKey()];
+  const now = new Date(tick);
+  const today = progress.days[dayKey(now)];
   const streak = streakOf(progress.days);
   const active = progress.session && !progress.session.finished ? progress.session : null;
   const total = plan.due.length + plan.fresh.length;
   const goal = settings.dailyNew + Math.min(plan.due.length, 60);
   const doneToday = today?.r ?? 0;
 
-  const start = (opts?: { reviewOnly?: boolean; extra?: number }) => {
+  const start = (opts?: { reviewOnly?: boolean; newOnly?: boolean; extra?: number }) => {
     if (!active) {
-      const s = buildSession(atlas, progress, opts?.extra ? { ...settings, dailyNew: (today?.n ?? 0) + opts.extra } : settings, { reviewOnly: opts?.reviewOnly });
+      const s = buildSession(
+        atlas,
+        progress,
+        opts?.extra ? { ...settings, dailyNew: (today?.n ?? 0) + opts.extra } : settings,
+        { reviewOnly: opts?.reviewOnly, newOnly: opts?.newOnly },
+      );
       if (!s.steps.length) return;
       store.progress((p) => ({ ...p, session: s }));
     }
@@ -139,9 +157,14 @@ export function Today({ paused = false }: { paused?: boolean }) {
               </button>
             )}
             {!active && plan.due.length > 0 && plan.fresh.length > 0 && (
-              <button className="btn btn-glass" onClick={() => start({ reviewOnly: true })}>
-                只复习
-              </button>
+              <>
+                <button className="btn btn-glass" onClick={() => start({ reviewOnly: true })}>
+                  只复习
+                </button>
+                <button className="btn btn-glass" onClick={() => start({ newOnly: true })}>
+                  只学新词
+                </button>
+              </>
             )}
             {!active && total === 0 && (
               <button className="btn btn-glass" onClick={() => go({ page: "practice" })}>

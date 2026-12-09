@@ -4145,3 +4145,128 @@ a:hover .mark-needle,
 .streak-panel .mini-stats div:first-child dd {
   color: var(--ochre);
 }
+
+/* ---------- Phase 3: spelling diff, error retry & custom daily goal ---------- */
+
+.spell-input[readonly] {
+  pointer-events: none;
+}
+.spell-diff {
+  width: min(100%, 540px);
+  margin: 0 auto;
+  padding: 14px 18px;
+  border-radius: var(--r);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 8px;
+  text-align: left;
+}
+.spell-diff-row {
+  display: grid;
+  grid-template-columns: 4.8em 1fr;
+  align-items: baseline;
+  gap: 10px;
+}
+.spell-diff-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.spell-diff-word {
+  font: 600 clamp(18px, 3.8vw, 24px) / 1.45 var(--serif);
+  letter-spacing: 0.02em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.spell-diff-practice {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 640px);
+}
+.spell-diff-practice .spell-diff-word {
+  font: 500 clamp(15px, 2.8vw, 19px) / 1.55 var(--mono);
+  letter-spacing: 0.01em;
+}
+.diff-ch {
+  border-radius: 4px;
+}
+.diff-same {
+  color: var(--ink);
+}
+.diff-wrong,
+.diff-extra {
+  color: var(--terra-ink);
+  background: var(--terra-soft);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  padding: 0 2px;
+  margin: 0 0.5px;
+}
+.diff-missing {
+  color: var(--sage-ink);
+  background: var(--sage-soft);
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 var(--sage);
+  padding: 0 2px;
+  margin: 0 0.5px;
+}
+
+.learn-error {
+  max-width: 420px;
+  width: calc(100% - 2 * var(--gutter));
+  margin: auto;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 28px 24px;
+}
+.learn-error h2 {
+  font: 600 24px / 1.25 var(--serif);
+}
+.learn-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.daily-new-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.daily-new-custom {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  border: 1px solid var(--line-strong);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.daily-new-custom input {
+  width: 48px;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.daily-new-custom input:focus {
+  outline: none;
+}
+.daily-new-custom:focus-within {
+  border-color: var(--terra);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--terra) 18%, transparent);
+}
+

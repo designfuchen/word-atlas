@@ -1,7 +1,8 @@
 import { Download, FileSpreadsheet, RotateCcw, Upload } from "lucide-react";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useAtlas } from "../atlas/context";
 import { exportAnkiCsv } from "../store/anki";
+import { applySpellSetting } from "../store/session";
 import { isMastered } from "../store/srs";
 import { dayKey, exportBackup, importBackup, resetProgress, store, useStore, type Settings } from "../store/store";
 import { toast } from "../ui/Toast";
@@ -13,6 +14,10 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
   const settings = useStore((s) => s.settings);
   const saveError = useStore((s) => s.saveError);
   const file = useRef<HTMLInputElement>(null);
+  const [customDaily, setCustomDaily] = useState(() => String(settings.dailyNew));
+  useEffect(() => {
+    setCustomDaily(String(settings.dailyNew));
+  }, [settings.dailyNew]);
 
   const stats = useMemo(() => {
     const cards = Object.values(progress.cards);
@@ -124,12 +129,41 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
         <section className="panel settings">
           <h3 className="eyebrow">学习设置</h3>
           <Field label="每日新词" hint="复习不设上限，算法只安排快要遗忘的词。">
-            <div className="segmented">
-              {[5, 10, 15, 20, 30].map((n) => (
-                <button key={n} className={settings.dailyNew === n ? "is-on" : ""} onClick={() => set({ dailyNew: n })}>
-                  {n}
-                </button>
-              ))}
+            <div className="daily-new-control">
+              <div className="segmented">
+                {[5, 10, 15, 20, 30, 50].map((n) => (
+                  <button key={n} className={settings.dailyNew === n ? "is-on" : ""} onClick={() => set({ dailyNew: n })}>
+                    {n}
+                  </button>
+                ))}
+              </div>
+              <label className="daily-new-custom">
+                <span>自定义</span>
+                <input
+                  type="number"
+                  min={1}
+                  max={100}
+                  inputMode="numeric"
+                  aria-label="自定义每日新词数"
+                  value={customDaily}
+                  onChange={(e) => {
+                    const raw = e.target.value;
+                    setCustomDaily(raw);
+                    const n = parseInt(raw, 10);
+                    if (Number.isFinite(n) && n >= 1 && n <= 100) set({ dailyNew: n });
+                  }}
+                  onBlur={() => {
+                    const n = parseInt(customDaily, 10);
+                    if (!Number.isFinite(n)) {
+                      setCustomDaily(String(settings.dailyNew));
+                    } else {
+                      const clamped = Math.max(1, Math.min(100, Math.round(n)));
+                      set({ dailyNew: clamped });
+                      setCustomDaily(String(clamped));
+                    }
+                  }}
+                />
+              </label>
             </div>
           </Field>
           <Field label="从哪个难度开始" hint="跳过已经熟悉的低级别词。">
@@ -178,7 +212,17 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
           <Toggle label="自动播放发音" on={settings.autoplay} set={(v) => set({ autoplay: v })} />
           <Toggle label="界面音效" on={settings.sfx} set={(v) => set({ sfx: v })} />
           <Toggle label="开屏动画（每天一次）" on={settings.splash} set={(v) => set({ splash: v })} />
-          <Toggle label="复习时加入拼写题" on={settings.spell} set={(v) => set({ spell: v })} />
+          <Toggle
+            label="复习时加入拼写题"
+            on={settings.spell}
+            set={(v) => {
+              set({ spell: v });
+              if (!v) {
+                const nextSettings = { ...store.get().settings, spell: false };
+                store.progress((p) => applySpellSetting(atlas, p, nextSettings));
+              }
+            }}
+          />
           {privateAvailable && (
             <Field label="词库" hint="私人词库只在本机开发服务器中可用，不会被打包发布。">
               <div className="segmented">

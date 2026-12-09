@@ -11,8 +11,8 @@ export function dueIds(p: Progress, now = Date.now()) {
     .map(([id]) => id);
 }
 
-export function newToday(p: Progress) {
-  return p.days[dayKey()]?.n ?? 0;
+export function newToday(p: Progress, now = Date.now()) {
+  return p.days[dayKey(new Date(now))]?.n ?? 0;
 }
 
 /** Next unseen words along the learning path, starting at the learner's level. */
@@ -30,9 +30,9 @@ export function nextNew(atlas: Atlas, p: Progress, settings: Settings, count: nu
   return out;
 }
 
-export function todayPlan(atlas: Atlas, p: Progress, s: Settings) {
-  const due = dueIds(p).filter((id) => atlas.byId.has(id));
-  const newLeft = Math.max(0, s.dailyNew - newToday(p));
+export function todayPlan(atlas: Atlas, p: Progress, s: Settings, now = Date.now()) {
+  const due = dueIds(p, now).filter((id) => atlas.byId.has(id));
+  const newLeft = Math.max(0, s.dailyNew - newToday(p, now));
   const fresh = nextNew(atlas, p, s, newLeft);
   return { due, fresh, minutes: Math.max(1, Math.round(due.length * 0.25 + fresh.length * 0.9)) };
 }
@@ -88,11 +88,17 @@ export function distractors(atlas: Atlas, ref: WordRef, kind: QuizKind, seed: nu
   return shuffle([ref.id, ...picks], seed);
 }
 
-export function buildSession(atlas: Atlas, p: Progress, s: Settings, opts?: { ids?: string[]; reviewOnly?: boolean }): ActiveSession {
+export function buildSession(
+  atlas: Atlas,
+  p: Progress,
+  s: Settings,
+  opts?: { ids?: string[]; reviewOnly?: boolean; newOnly?: boolean },
+): ActiveSession {
   const seed = Date.now();
   const plan = todayPlan(atlas, p, s);
-  const reviewIds = opts?.ids ? opts.ids.filter((id) => p.cards[id]) : plan.due.slice(0, 120);
-  const newIds = opts?.ids ? opts.ids.filter((id) => !p.cards[id]) : opts?.reviewOnly ? [] : plan.fresh;
+  const validIds = opts?.ids?.filter((id) => atlas.byId.has(id));
+  const reviewIds = validIds ? validIds.filter((id) => p.cards[id]) : opts?.newOnly ? [] : plan.due.slice(0, 120);
+  const newIds = validIds ? validIds.filter((id) => !p.cards[id]) : opts?.reviewOnly ? [] : plan.fresh;
   const steps: Step[] = [];
   const quiz = (id: string, salt: number): Step => {
     const ref = atlas.byId.get(id)!;
@@ -108,6 +114,65 @@ export function buildSession(atlas: Atlas, p: Progress, s: Settings, opts?: { id
     shuffle(group, seed + g).forEach((id, i) => steps.push(quiz(id, 1000 + g + i)));
   }
   return { id: `s${seed}`, started: seed, steps, index: 0, graded: {}, newIds, reviewIds };
+}
+
+/**
+ * When spelling quizzes are disabled, rewrite remaining un-answered "spell" steps
+ * in an active session into non-spell quizzes so the toggle takes effect live.
+ */
+export function applySpellSetting(atlas: Atlas, p: Progress, s: Settings): Progress {
+  if (s.spell || !p.session || p.session.finished) return p;
+  const sess = p.session;
+  const startIdx = sess.pending ? sess.index + 1 : sess.index;
+  let changed = false;
+  const steps = sess.steps.map((step, i): Step => {
+    if (i < startIdx || step.kind !== "spell") return step;
+    const ref = atlas.byId.get(step.id);
+    if (!ref) return step;
+    changed = true;
+    const seed = sess.started + i + 7919;
+    const kind = quizKind(ref, p, { ...s, spell: false }, seed);
+    return step.retry
+      ? { id: step.id, kind, retry: true, options: distractors(atlas, ref, kind, seed) }
+      : { id: step.id, kind, options: distractors(atlas, ref, kind, seed) };
+  });
+  return changed ? { ...p, session: { ...sess, steps } } : p;
+}
+
+/**
+ * Drop steps referencing words removed from the atlas and keep session indices valid.
+ * Returns null when no valid steps remain.
+ */
+export function sanitizeSession(atlas: Atlas, sess: ActiveSession): ActiveSession | null {
+  if (!sess.steps.length) return null;
+  const origIndex = Math.max(0, Math.min(sess.index, sess.steps.length));
+  const hasInvalidStep = sess.steps.some((step) => !atlas.byId.has(step.id));
+  const hasInvalidOption = sess.steps.some((step) => step.kind !== "intro" && step.options?.some((id) => !atlas.byId.has(id)));
+  if (!hasInvalidStep && !hasInvalidOption) {
+    return origIndex === sess.index ? sess : { ...sess, index: origIndex };
+  }
+
+  const currentStepDropped = origIndex < sess.steps.length && !atlas.byId.has(sess.steps[origIndex].id);
+  const steps: Step[] = [];
+  let index = 0;
+  for (let i = 0; i < sess.steps.length; i++) {
+    const step = sess.steps[i];
+    const ref = atlas.byId.get(step.id);
+    if (!ref) continue;
+    if (i < origIndex) index++;
+    if (step.kind !== "intro" && step.options && step.options.some((id) => !atlas.byId.has(id))) {
+      steps.push({ ...step, options: distractors(atlas, ref, step.kind, sess.started + i) });
+    } else {
+      steps.push(step);
+    }
+  }
+  if (!steps.length) return null;
+
+  const finished = index >= steps.length ? (sess.finished ?? Date.now()) : sess.finished;
+  const pending = currentStepDropped || index >= steps.length ? undefined : sess.pending;
+  const newIds = sess.newIds.filter((id) => atlas.byId.has(id));
+  const reviewIds = sess.reviewIds.filter((id) => atlas.byId.has(id));
+  return { ...sess, steps, index, pending, finished, newIds, reviewIds };
 }
 
 export function gradeFor(kind: QuizKind, correct: boolean, ms: number, hinted: boolean): Grade {
