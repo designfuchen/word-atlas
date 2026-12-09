@@ -53,11 +53,14 @@ export function href(route: Route, word?: string | null) {
 }
 
 let loc: Location = typeof location !== "undefined" ? parse(location.hash) : { route: { page: "today" }, word: null };
+let latestHref = href(loc.route, loc.word);
 const subs = new Set<() => void>();
 
 function syncLocation() {
   const next = parse(location.hash);
-  if (next.word === loc.word && href(next.route, next.word) === href(loc.route, loc.word)) return;
+  const nextHref = href(next.route, next.word);
+  if (nextHref === latestHref) return;
+  latestHref = nextHref;
   const pageChange = next.route.page !== loc.route.page;
   const update = () => {
     loc = next;
@@ -84,6 +87,7 @@ export const useLocation = () =>
 
 export function go(route: Route, word?: string | null, replace = false) {
   const h = href(route, word);
+  latestHref = h;
   if (replace) history.replaceState(null, "", h);
   else history.pushState(null, "", h);
   const next = parse(h);

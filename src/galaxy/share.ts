@@ -1,10 +1,18 @@
 import { toast } from "../ui/Toast";
+import { shareOrDownloadPng } from "../ui/share";
 
-const SERIF = '"Fraunces Variable", "Songti SC", "Noto Serif SC", Georgia, serif';
-const SANS = '-apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
+const SERIF =
+  '"Fraunces Variable", "Songti SC", "Noto Serif SC", Georgia, serif';
+const SANS =
+  '-apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
 
 /** "My word galaxy": the live render framed as a 4:5 poster. */
-export async function shareGalaxy(source: HTMLCanvasElement, lit: number, total: number, renderFrame?: () => void) {
+export async function shareGalaxy(
+  source: HTMLCanvasElement,
+  lit: number,
+  total: number,
+  renderFrame?: () => void,
+) {
   try {
     const W = 1080;
     const H = 1350;
@@ -22,7 +30,17 @@ export async function shareGalaxy(source: HTMLCanvasElement, lit: number, total:
     const s = Math.max(box.w / source.width, box.h / source.height);
     const sw = box.w / s;
     const sh = box.h / s;
-    g.drawImage(source, (source.width - sw) / 2, (source.height - sh) / 2, sw, sh, box.x, box.y, box.w, box.h);
+    g.drawImage(
+      source,
+      (source.width - sw) / 2,
+      (source.height - sh) / 2,
+      sw,
+      sh,
+      box.x,
+      box.y,
+      box.w,
+      box.h,
+    );
     const fade = g.createLinearGradient(0, 760, 0, 1080);
     fade.addColorStop(0, "rgba(9,12,24,0)");
     fade.addColorStop(1, "rgba(9,12,24,1)");
@@ -37,7 +55,11 @@ export async function shareGalaxy(source: HTMLCanvasElement, lit: number, total:
     g.fillText(`已点亮 ${lit.toLocaleString()} 颗星`, pad, 1196);
     g.font = `400 28px ${SANS}`;
     g.fillStyle = "rgba(243,236,223,.6)";
-    g.fillText(`共 ${total.toLocaleString()} 个雅思词 · 每学会一个，就点亮一颗`, pad, 1248);
+    g.fillText(
+      `共 ${total.toLocaleString()} 个雅思词 · 每学会一个，就点亮一颗`,
+      pad,
+      1248,
+    );
     g.fillStyle = "rgba(243,236,223,.16)";
     g.fillRect(pad, H - 66, W - pad * 2, 1);
     g.fillStyle = "#f3ecdf";
@@ -47,19 +69,11 @@ export async function shareGalaxy(source: HTMLCanvasElement, lit: number, total:
     g.fillStyle = "rgba(243,236,223,.55)";
     const tag = "一词一画，点亮雅思";
     g.fillText(tag, W - pad - g.measureText(tag).width, H - 28);
-    const blob = await new Promise<Blob | null>((r) => c.toBlob(r, "image/png"));
+    const blob = await new Promise<Blob | null>((r) =>
+      c.toBlob(r, "image/png"),
+    );
     if (!blob) throw new Error("no blob");
-    const file = new File([blob], "word-atlas-galaxy.png", { type: "image/png" });
-    if (navigator.canShare?.({ files: [file] })) {
-      await navigator.share({ files: [file] }).catch(() => null);
-      return;
-    }
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = file.name;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    toast("星图已保存", "ok");
+    await shareOrDownloadPng(blob, "word-atlas-galaxy.png", "星图已保存");
   } catch {
     toast("星图生成失败", "warn");
   }
