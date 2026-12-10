@@ -500,6 +500,7 @@
 }
 
 .placement-bar-fill {
+  display: block;
   height: 100%;
   border-radius: 999px;
   transition: width 0.5s var(--ease);
