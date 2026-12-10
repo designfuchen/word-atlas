@@ -9,6 +9,7 @@ const PREFIX = "atlas-";
 const SHELL = `${VERSION}-shell`;
 const DATA = `${VERSION}-data`;
 const MEDIA = `${VERSION}-media`;
+const PACK_MEDIA = `${VERSION}-pack-media`;
 const MAX_MEDIA = 1500;
 const TRIM_INTERVAL = 40;
 
@@ -80,8 +81,8 @@ function parseRange(header, size) {
 
 async function handleAudioRange(event, req, cacheName) {
   const fullReq = new Request(req.url, { method: "GET" });
-  const cache = await caches.open(cacheName);
-  let fullRes = await cache.match(fullReq);
+  let fullRes = cacheName === MEDIA ? await caches.match(fullReq, { cacheName: PACK_MEDIA }) : undefined;
+  if (!fullRes) fullRes = await caches.match(fullReq, { cacheName });
   if (!fullRes) {
     const netRes = await fetch(fullReq);
     if (!netRes.ok) return netRes;
