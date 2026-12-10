@@ -236,6 +236,12 @@ async function main() {
 
       await sheet.locator("button.sheet-close").click();
       await sheet.waitFor({ state: "detached", timeout: 5_000 });
+
+      const firstHeadword = page.locator(".vgrid .tile-word").first();
+      await searchInput.fill("ＬＩＢＲＡＲＹ");
+      await firstHeadword.filter({ hasText: /^library$/ }).waitFor();
+      await searchInput.fill("color");
+      await firstHeadword.filter({ hasText: /^colour$/ }).waitFor();
     });
 
     await runJourney("3. Learn Page starts session and renders word card or quiz", async () => {
