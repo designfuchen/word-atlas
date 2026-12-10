@@ -303,12 +303,13 @@ async function main() {
     // Mobile context (375x812) for journey 6.
     const mobile = await browser.newContext({
       viewport: { width: 375, height: 812 },
+      hasTouch: true,
       reducedMotion: "reduce",
     });
     const mPage = await mobile.newPage();
     const mobileErrors = attachErrorCollectors(mPage);
 
-    await runJourney("6. Mobile viewport (375x812) renders Today & Atlas without horizontal overflow", async () => {
+    await runJourney("6. Mobile viewport has no overflow and the heatmap works by touch and keyboard", async () => {
       await mPage.goto(`${BASE_URL}/#/`, { waitUntil: "domcontentloaded" });
       await dismissSplashAndOnboarding(mPage);
       await mPage.locator(".page.today section.journey").waitFor({ state: "visible", timeout: 10_000 });
@@ -334,6 +335,27 @@ async function main() {
         atlasMetrics.scrollWidth <= atlasMetrics.clientWidth + 2,
         `Mobile Atlas overflow: scrollWidth=${atlasMetrics.scrollWidth} > clientWidth=${atlasMetrics.clientWidth} + 2`,
       );
+
+      await mPage.goto(`${BASE_URL}/#/me`);
+      const calendar = mPage.locator(".starlight-heatmap");
+      const tabbable = calendar.locator('.hm-cell[tabindex="0"]');
+      const today = calendar.locator('[aria-current="date"]');
+      await today.tap();
+
+      const readout = calendar.locator(".hm-readout");
+      assert.equal(await today.getAttribute("aria-pressed"), "true");
+      assert.equal(await readout.textContent(), await today.getAttribute("aria-label"));
+      assert.equal(await tabbable.count(), 1);
+
+      const lastWeek = calendar.locator(`[data-day-index="${Number(await today.getAttribute("data-day-index")) - 7}"]`);
+      await today.press("ArrowLeft");
+      assert.equal(await lastWeek.evaluate((button) => document.activeElement === button), true);
+      assert.equal(await tabbable.count(), 1);
+      assert.equal(await lastWeek.getAttribute("tabindex"), "0");
+      assert.equal(await readout.textContent(), await lastWeek.getAttribute("aria-label"));
+
+      await lastWeek.press("Tab");
+      assert.equal(await calendar.evaluate((root) => root.contains(document.activeElement)), false);
     });
 
     assert.deepEqual(mobileErrors.pageErrors, [], `Mobile uncaught pageerrors: ${mobileErrors.pageErrors.join("; ")}`);
