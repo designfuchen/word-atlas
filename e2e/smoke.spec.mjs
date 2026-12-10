@@ -162,6 +162,95 @@ async function runJourney(name, fn) {
   console.log(`  PASS  ${name} (${Date.now() - t0}ms)`);
 }
 
+async function checkSpellingReorder(browser) {
+  const context = await browser.newContext({
+    viewport: { width: 375, height: 650 },
+    hasTouch: true,
+    isMobile: true,
+    reducedMotion: "reduce",
+  });
+  try {
+    const id = "above-mentioned";
+    const datasetId = "word-atlas-open";
+    await context.addInitScript(({ datasetId, id }) => {
+      localStorage.setItem("word-atlas:settings", JSON.stringify({ onboarded: true, splash: false, sfx: false }));
+      localStorage.setItem(`word-atlas:v2:${datasetId}`, JSON.stringify({
+        version: 2, datasetId, cards: {}, bookmarks: [], days: {}, typing: [], mistakes: [],
+        session: {
+          id: "spell-reorder", started: Date.now(), steps: [{ id, kind: "spell" }],
+          index: 0, graded: {}, newIds: [id], reviewIds: [],
+        },
+      }));
+    }, { datasetId, id });
+    const spellPage = await context.newPage();
+    const errors = attachErrorCollectors(spellPage);
+    await spellPage.goto(`${BASE_URL}/#/learn`);
+    const input = spellPage.locator(".spell-input");
+    const slots = spellPage.locator(".slots");
+    const scrambled = "bove-mentioneda";
+    await input.fill(scrambled);
+    await slots.scrollIntoViewIfNeeded();
+
+    const session = await context.newCDPSession(spellPage);
+    const touch = (type, point) => session.send("Input.dispatchTouchEvent", { type, touchPoints: point ? [point] : [] });
+    const center = async (slot) => {
+      const box = await slot.boundingBox();
+      assert.ok(box);
+      return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    };
+    const from = await center(slots.locator(".slot.is-filled").last());
+    const to = await center(slots.locator(".slot.is-filled").first());
+    assert.ok(from.y > to.y, "Expected the last and first letters on different rows");
+
+    await touch("touchStart", from);
+    await touch("touchEnd");
+    assert.equal(await input.inputValue(), scrambled, "A tap should not change spelling");
+
+    await touch("touchStart", from);
+    await slots.locator('[data-reorder="source"]').waitFor({ timeout: 2000 });
+    await touch("touchCancel");
+    await slots.locator('[data-reorder="source"]').waitFor({ state: "detached", timeout: 2000 });
+    assert.equal(await input.inputValue(), scrambled, "Cancel should leave the original order intact");
+
+    await touch("touchStart", from);
+    await slots.locator('[data-reorder="source"]').waitFor({ timeout: 2000 });
+    await touch("touchMove", to);
+    await slots.locator('[data-reorder="target"]').waitFor({ timeout: 2000 });
+    await touch("touchEnd");
+    assert.equal(await input.inputValue(), id);
+
+    await input.press("End");
+    await input.press("Backspace");
+    await input.press("d");
+    assert.equal(await input.inputValue(), id, "Typing should continue after a drag");
+
+    await spellPage.setViewportSize({ width: 375, height: 480 });
+    await slots.scrollIntoViewIfNeeded();
+    const swipeStart = await center(slots.locator(".slot.is-filled").first());
+    const { before, max } = await spellPage.evaluate(() => ({
+      before: window.scrollY,
+      max: document.documentElement.scrollHeight - window.innerHeight,
+    }));
+    assert.ok(max > 16, "Expected vertical overflow with a short viewport");
+    await session.send("Input.synthesizeScrollGesture", {
+      ...swipeStart,
+      yDistance: before > max / 2 ? 70 : -70,
+      speed: 1000,
+      gestureSourceType: "touch",
+    });
+    await spellPage.waitForFunction((y) => Math.abs(window.scrollY - y) > 8, before, { timeout: 3000 });
+    assert.equal(await input.inputValue(), id, "Swiping to scroll should not reorder letters");
+
+    await input.press("Enter");
+    await spellPage.locator(".slot.is-ok").first().waitFor();
+    assert.deepEqual(errors.pageErrors, []);
+    assert.deepEqual(errors.consoleErrors, []);
+    assert.deepEqual(errors.criticalHttpErrors, []);
+  } finally {
+    await context.close();
+  }
+}
+
 async function main() {
   ensureDistBuilt();
 
@@ -238,7 +327,7 @@ async function main() {
       await sheet.waitFor({ state: "detached", timeout: 5_000 });
     });
 
-    await runJourney("3. Learn Page starts session and renders word card or quiz", async () => {
+    await runJourney("3. Learn Page starts a session and supports spelling reordering on touch", async () => {
       await page.goto(`${BASE_URL}/#/`, { waitUntil: "domcontentloaded" });
       const startBtn = page.locator("section.journey .journey-actions .btn-primary");
       await startBtn.waitFor({ state: "visible", timeout: 10_000 });
@@ -258,6 +347,7 @@ async function main() {
       // Pause and return to Today cleanly.
       await page.locator('.learn-top button[aria-label="暂停并返回"]').click();
       await page.locator(".page.today").waitFor({ state: "visible", timeout: 10_000 });
+      await checkSpellingReorder(browser);
     });
 
     await runJourney("4. Practice Page renders studio & starts typing stage", async () => {
