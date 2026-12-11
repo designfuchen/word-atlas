@@ -17,7 +17,7 @@
 
 <br>
 
-**词光 iOS App 已在 App Store 上架，免费下载：[App Store · 搜索「词光」](https://apps.apple.com/app/id6827459612)**
+**词光 iOS 原生 App 已上架 App Store**：3D Metal 词光星图 · 7,298 词一词一画 · 原版书与 AI 雅思口语写作 · 支持导入网页版进度<br>[App Store 免费下载](https://apps.apple.com/app/id6827459612)　/　[官网与 48 秒宣传片](https://api.billswise.cn/app/)　/　[繁體中文](https://api.billswise.cn/app/tw/)
 
 [![关注 @yangleiocx3](https://img.shields.io/badge/%E5%85%B3%E6%B3%A8%E6%88%91-@yangleiocx3-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/yangleiocx3)
 
