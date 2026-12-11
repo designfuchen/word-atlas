@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { dayKey, type DayStat } from "../store/store";
 
 interface DayCell {
@@ -21,6 +21,7 @@ interface SpacerCell {
 type GridSlot = DayCell | SpacerCell;
 
 const TOTAL_DAYS = 91; // 13 weeks × 7 days
+const DAY_OFFSETS = { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -1, ArrowDown: 1 } as const;
 const WEEKDAY_LABELS = ["", "一", "", "三", "", "五", ""];
 
 function intensityLevel(reviews: number): 0 | 1 | 2 | 3 | 4 {
@@ -56,7 +57,11 @@ function longestStreakOf(days: Record<string, DayStat>): number {
 }
 
 export function Heatmap({ days }: { days: Record<string, DayStat> }) {
-  const [activeKey, setActiveKey] = useState<string | null>(null);
+  const [tabKey, setTabKey] = useState<string | null>(null);
+  const [hoverKey, setHoverKey] = useState<string | null>(null);
+  const [keyboardKey, setKeyboardKey] = useState<string | null>(null);
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
 
   const model = useMemo(() => {
     const now = new Date();
@@ -125,6 +130,7 @@ export function Heatmap({ days }: { days: Record<string, DayStat> }) {
     return {
       slots,
       byKey,
+      todayStr,
       cols,
       monthLabels,
       activeDays,
@@ -133,10 +139,22 @@ export function Heatmap({ days }: { days: Record<string, DayStat> }) {
     };
   }, [days]);
 
-  const activeCell = activeKey ? model.byKey.get(activeKey) ?? null : null;
+  const activeKey = hoverKey ?? keyboardKey ?? selectedKey;
+  const activeCell = activeKey ? model.byKey.get(activeKey) : undefined;
+
+  const moveFocus = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const offset = DAY_OFFSETS[event.key as keyof typeof DAY_OFFSETS];
+    if (offset === undefined) return;
+    event.preventDefault();
+    const next = index + offset;
+    if (Math.abs(offset) === 1 && Math.floor(index / 7) !== Math.floor(next / 7)) return;
+    if (model.slots[next]?.kind !== "day") return;
+    setHoverKey(null);
+    gridRef.current?.querySelector<HTMLButtonElement>(`[data-day-index="${next}"]`)?.focus();
+  };
 
   return (
-    <div className="starlight-heatmap" onMouseLeave={() => setActiveKey(null)}>
+    <div className="starlight-heatmap">
       <div className="hm-head">
         <h3 className="eyebrow">90 天星光学习日历</h3>
         <ul className="hm-kpis" aria-label="近 90 天学习统计">
@@ -166,8 +184,8 @@ export function Heatmap({ days }: { days: Record<string, DayStat> }) {
             ))}
           </div>
 
-          <div className="hm-grid" role="group" aria-label="过去 91 天每日学习热力图">
-            {model.slots.map((slot) => {
+          <div ref={gridRef} className="hm-grid" role="group" aria-label="过去 91 天每日学习热力图">
+            {model.slots.map((slot, index) => {
               if (slot.kind === "spacer") {
                 return <span key={slot.key} className="hm-spacer" aria-hidden="true" />;
               }
@@ -179,12 +197,27 @@ export function Heatmap({ days }: { days: Record<string, DayStat> }) {
                     type="button"
                     className={`hm-cell hm-l${slot.level} ${slot.isToday ? "is-today" : ""} ${isActive ? "is-active" : ""}`}
                     aria-label={slot.label}
-                    aria-pressed={isActive}
+                    aria-current={slot.isToday ? "date" : undefined}
+                    aria-pressed={selectedKey === slot.key}
+                    tabIndex={slot.key === (tabKey ?? model.todayStr) ? 0 : -1}
+                    data-day-index={index}
                     title={slot.label}
-                    onMouseEnter={() => setActiveKey(slot.key)}
-                    onFocus={() => setActiveKey(slot.key)}
-                    onBlur={() => setActiveKey((cur) => (cur === slot.key ? null : cur))}
-                    onClick={() => setActiveKey((cur) => (cur === slot.key ? null : slot.key))}
+                    onPointerEnter={(event) => {
+                      if (event.pointerType === "mouse") setHoverKey(slot.key);
+                    }}
+                    onPointerLeave={(event) => {
+                      if (event.pointerType === "mouse") setHoverKey(null);
+                    }}
+                    onFocus={(event) => {
+                      setTabKey(slot.key);
+                      if (event.currentTarget.matches(":focus-visible")) setKeyboardKey(slot.key);
+                    }}
+                    onBlur={() => setKeyboardKey(null)}
+                    onKeyDown={(event) => moveFocus(event, index)}
+                    onClick={() => {
+                      setTabKey(slot.key);
+                      setSelectedKey((current) => (current === slot.key ? null : slot.key));
+                    }}
                   />
                   {isActive && (
                     <span className={`hm-tooltip ${align}`} role="tooltip">
