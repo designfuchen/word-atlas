@@ -7,6 +7,9 @@
  * all of them and prefers the earliest, tightest gloss that fits.
  */
 import type { Atlas, WordRef } from "../atlas/types";
+import { spellingsOf } from "./spelling";
+
+const normalizeEnglish = (text: string) => text.normalize("NFKC").trim().toLowerCase();
 
 const HAN = /[\u4e00-\u9fff]/;
 
@@ -118,17 +121,19 @@ export function damerauLevenshtein(a: string, b: string, maxDist: number): numbe
 }
 
 export function searchAtlas(atlas: Atlas, raw: string, limit = 40): WordRef[] {
-  const q = raw.trim().toLowerCase();
+  const zh = isChinese(raw);
+  const q = zh ? raw.trim().toLowerCase() : normalizeEnglish(raw);
   if (!q) return [];
-  const zh = isChinese(q);
+  const spellings = zh ? [] : spellingsOf(q);
   const hits: [number, WordRef][] = [];
   for (const w of atlas.words) {
     let score = 0;
     if (zh) {
       score = matchSense(w, q)?.score ?? 0;
     } else {
-      const word = w.word.toLowerCase();
+      const word = normalizeEnglish(w.word);
       if (word === q) score = 1000;
+      else if (spellings.includes(word)) score = 800;
       else if (word.startsWith(q)) score = 500 - word.length;
       else if (word.includes(q)) score = 200 - word.indexOf(q) - word.length;
     }
@@ -138,9 +143,10 @@ export function searchAtlas(atlas: Atlas, raw: string, limit = 40): WordRef[] {
     const maxDist = q.length <= 5 ? 1 : 2;
     const seen = hits.length > 0 ? new Set(hits.map((h) => h[1].id)) : null;
     for (const w of atlas.words) {
-      const lenDiff = Math.abs(w.word.length - q.length);
-      if (lenDiff > maxDist || seen?.has(w.id)) continue;
-      const word = w.word.toLowerCase();
+      if (seen?.has(w.id)) continue;
+      const word = normalizeEnglish(w.word);
+      const lenDiff = Math.abs(word.length - q.length);
+      if (lenDiff > maxDist) continue;
       const dist = damerauLevenshtein(q, word, maxDist);
       if (dist <= maxDist) {
         const score = 120 - dist * 40 - lenDiff;
