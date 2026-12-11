@@ -42,5 +42,8 @@ jobs:
       - name: Validate dataset and media
         run: npm run check:atlas
 
+      - name: Verify downloadable dataset matches the app
+        run: python3 scripts/check_atlas_exports.py
+
       - name: Build application
         run: npm run build
