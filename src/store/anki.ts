@@ -13,7 +13,7 @@ export interface AnkiExport {
   count: number;
 }
 
-/** Export studied and bookmarked words as an Anki-ready UTF-8 CSV (with BOM for Excel compatibility). */
+/** Export studied and bookmarked words as an Anki-ready UTF-8 CSV. */
 export function exportAnkiCsv(atlas: Atlas, progress: Progress): AnkiExport {
   const bookmarkSet = new Set(progress.bookmarks);
   const mistakeSet = new Set(progress.mistakes);
@@ -23,7 +23,14 @@ export function exportAnkiCsv(atlas: Atlas, progress: Progress): AnkiExport {
     .filter((r): r is WordRef => !!r)
     .sort((a, b) => a.order - b.order);
 
-  const header = ["Word", "IPA", "Meaning", "CEFR", "Topic", "Status", "Tags"].join(",");
+  // Anki's Basic note type maps the first two columns by position. A #columns
+  // directive would require matching field names, which vary by Anki language.
+  const header = [
+    "#separator:Comma",
+    "#html:false",
+    "#tags column:7",
+    "# Word,Meaning,IPA,CEFR,Topic,Status,Tags",
+  ];
   const rows = refs.map((ref) => {
     const card = progress.cards[ref.id];
     const mastered = isMastered(card);
@@ -43,11 +50,11 @@ export function exportAnkiCsv(atlas: Atlas, progress: Progress): AnkiExport {
     ]
       .filter(Boolean)
       .join(" ");
-    return [ref.word, ref.ipa, meaning, cefr, topicName, status, tags].map(csvEscape).join(",");
+    return [ref.word, meaning, ref.ipa, cefr, topicName, status, tags].map(csvEscape).join(",");
   });
 
   return {
-    csv: `\uFEFF${[header, ...rows].join("\r\n")}\r\n`,
+    csv: `\uFEFF${[...header, ...rows].join("\r\n")}\r\n`,
     count: refs.length,
   };
 }
