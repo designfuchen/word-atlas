@@ -522,6 +522,26 @@ export class GalaxyEngine {
     return best;
   }
 
+  /**
+   * Closest star ignoring the lit-star preference, or -1 when none is within
+   * `maxDist` CSS pixels. A magnetic snap should land on whatever is actually
+   * nearest, not on a brighter star a few pixels further away.
+   */
+  pickNearest(px: number, py: number, maxDist: number) {
+    this.project();
+    let best = -1;
+    let bestDist = maxDist;
+    for (let i = 0; i < this.layout.n; i++) {
+      if (this.screen[i * 3 + 2] <= 0) continue;
+      const dist = Math.hypot(this.screen[i * 3] - px, this.screen[i * 3 + 1] - py);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
+      }
+    }
+    return best;
+  }
+
   private frame(now: number) {
     const dt = Math.min(0.05, (now - this.last) / 1000);
     this.last = now;
