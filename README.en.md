@@ -17,7 +17,7 @@
 
 <br>
 
-**The Word Atlas iOS app (词光) is now on the App Store, free: [Download on the App Store](https://apps.apple.com/app/id6827459612)**
+**Ciguang (Word Atlas) Native iOS App is on the App Store**: 3D Metal Word Galaxy · 7,298 Illustrated IELTS Words · Bilingual Classics & IELTS AI · Import Web Progress<br>[Download Free on App Store](https://apps.apple.com/us/app/id6827459612)　/　[Official Page & 48s Film](https://api.billswise.cn/app/en/)　/　[繁體中文](https://api.billswise.cn/app/tw/)
 
 [![Follow @yangleiocx3](https://img.shields.io/badge/Follow_me-@yangleiocx3-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/yangleiocx3)
 
