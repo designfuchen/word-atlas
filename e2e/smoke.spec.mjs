@@ -341,7 +341,91 @@ async function main() {
     assert.deepEqual(mobileErrors.criticalHttpErrors, [], `Mobile critical HTTP errors: ${mobileErrors.criticalHttpErrors.join("; ")}`);
     await mobile.close();
 
-    console.log("All 6 E2E smoke journeys passed with 0 pageerrors and 0 unexpected console errors.");
+    await runJourney("7. CEFR packs report a failed cache write and retry the missing audio", async () => {
+      const context = await browser.newContext({
+        serviceWorkers: "block",
+        reducedMotion: "reduce",
+        viewport: { width: 375, height: 812 },
+        colorScheme: "dark",
+      });
+      try {
+        const index = JSON.parse(fs.readFileSync(path.join(ROOT, "dist/atlas/index.json"), "utf8"));
+        index.words = index.words.filter((row) => row[4] === 0 && (row[6] & 2)).slice(0, 2);
+        index.count = index.words.length;
+        const missingAudio = `/atlas/audio/uk/${index.words[1][0]}.mp3`;
+        await context.route("**/atlas/index.json", (route) => route.fulfill({ json: index }));
+        await context.route("**/atlas/entries/0.json", (route) => route.fulfill({ json: [] }));
+        const audioRequests = [];
+        await context.route("**/atlas/audio/uk/*.mp3", (route) => {
+          audioRequests.push(new URL(route.request().url()).pathname);
+          return route.fulfill({ contentType: "audio/mpeg", body: Buffer.from([1, 2, 3]) });
+        });
+        await context.addInitScript((audioPath) => {
+          const put = Cache.prototype.put;
+          Cache.prototype.put = function (request, response) {
+            if (!sessionStorage.getItem("allow-cache-write") && request.url.endsWith(audioPath)) {
+              return Promise.reject(new DOMException("Test quota exceeded", "QuotaExceededError"));
+            }
+            return put.call(this, request, response);
+          };
+        }, missingAudio);
+
+        const packPage = await context.newPage();
+        await packPage.goto(`${BASE_URL}/#/me`);
+        await dismissSplashAndOnboarding(packPage);
+        const a1 = packPage.locator(".offline-card").filter({ has: packPage.getByText("A1", { exact: true }) });
+        await a1.getByRole("button", { name: "缓存离线包" }).click();
+        await packPage.getByText(/已缓存 2\/3 项/).waitFor({ state: "visible", timeout: 5_000 });
+        assert.equal(await a1.locator(".offline-badge").count(), 0);
+
+        audioRequests.length = 0;
+        await packPage.evaluate(() => sessionStorage.setItem("allow-cache-write", "1"));
+        await a1.getByRole("button", { name: "缓存离线包" }).click();
+        await a1.getByText("已缓存 · 英").waitFor({ state: "visible" });
+        assert.deepEqual(audioRequests, [missingAudio]);
+        await packPage.reload();
+        await a1.getByText("已缓存 · 英").waitFor({ state: "visible" });
+
+        await packPage.evaluate(async (audioPath) => {
+          const cache = await caches.open("atlas-v2-pack-media");
+          await cache.delete(new URL(audioPath, location.href));
+        }, missingAudio);
+        await packPage.reload();
+        await a1.getByRole("button", { name: "缓存离线包" }).waitFor({ state: "visible", timeout: 5_000 });
+        assert.equal(await a1.locator(".offline-badge").count(), 0);
+      } finally {
+        await context.close();
+      }
+    });
+
+    await runJourney("8. Pack pronunciation serves byte ranges offline", async () => {
+      const context = await browser.newContext();
+      try {
+        const audioPath = "/atlas/audio/uk/offline-pack-test.mp3";
+        const offlinePage = await context.newPage();
+        await offlinePage.goto(`${BASE_URL}/#/me`);
+        await offlinePage.waitForFunction(() => navigator.serviceWorker.controller !== null);
+        await offlinePage.evaluate(async (url) => {
+          const cache = await caches.open("atlas-v2-pack-media");
+          await cache.put(url, new Response(Uint8Array.of(10, 20, 30, 40), { headers: { "Content-Type": "audio/mpeg" } }));
+        }, audioPath);
+
+        await context.setOffline(true);
+        const result = await offlinePage.evaluate(async (url) => {
+          const response = await fetch(url, { headers: { Range: "bytes=1-2" } });
+          return {
+            status: response.status,
+            range: response.headers.get("Content-Range"),
+            bytes: Array.from(new Uint8Array(await response.arrayBuffer())),
+          };
+        }, audioPath);
+        assert.deepEqual(result, { status: 206, range: "bytes 1-2/4", bytes: [20, 30] });
+      } finally {
+        await context.close();
+      }
+    });
+
+    console.log("All 8 E2E smoke journeys passed.");
   } catch (err) {
     const serverErr = getStderr().trim();
     if (serverErr) {
