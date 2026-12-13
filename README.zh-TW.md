@@ -1,0 +1,31 @@
+<div align="center">
+
+<a href="https://0xlei.tech/words/"><img src="docs/assets/cover-v2.jpg" alt="詞光 Word Atlas — 一字一畫，點亮雅思" width="100%"></a>
+
+# 詞光 · Word Atlas
+
+**把單字變成畫面，讓複習有跡可循。**
+
+7,298 個雅思高頻單字 · 原創場景插畫 · 英美雙語發音 · FSRS 間隔複習
+
+[**立即體驗網頁版 ↗**](https://0xlei.tech/words/)　 /　 [48 秒宣傳片](docs/assets/launch.mp4)　 /　 [下載詞庫](data/)　 /　 [简体中文](README.md)　 /　 [English](README.en.md)　 /　 [日本語](README.ja.md)　 /　 [한국어](README.ko.md)
+
+<br>
+
+**詞光 iOS 原生 App 已上架 App Store（支援繁體中文）**<br>
+Metal 3D 詞光星圖 · 7,298 字一字一畫 · 14,596 句英美音例句 · AI 雅思口說模考與寫作批改 · 支援匯入網頁版進度<br>
+[**App Store 免費下載**](https://apps.apple.com/tw/app/id6827459612)　/　[**繁體中文官網介紹**](https://api.billswise.cn/app/tw/)
+
+</div>
+
+---
+
+## 兩種學習方式任選
+
+1. **GitHub 開源與免費網頁版**：適合喜歡在電腦瀏覽器免費學習、或想自行修改詞庫與介面的學習者 → [https://0xlei.tech/words/](https://0xlei.tech/words/)
+2. **詞光 iOS 原生 App**：全程無廣告，專為 iPhone 與 iPad 打造，包含 3 種插畫風格切換、Metal 原生 3D 星空、本機跟讀與 AI 雅思口說寫作批改，最適合每天輕鬆累積 → [App Store 免費下載](https://apps.apple.com/tw/app/id6827459612)
+
+## 授權說明
+
+- 程式碼：MIT License（[LICENSE](LICENSE)）
+- 詞庫資料集：CC BY 4.0（[CONTENT_LICENSE.md](CONTENT_LICENSE.md)）
