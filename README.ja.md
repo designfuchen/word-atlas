@@ -1,0 +1,38 @@
+<div align="center">
+
+<a href="https://0xlei.tech/words/"><img src="docs/assets/cover-v2.jpg" alt="詞光 Word Atlas — イラストで覚える IELTS 英単語" width="100%"></a>
+
+# 詞光 · Word Atlas
+
+**単語を画面で覚え、星空へ灯す。**
+
+7,298 の IELTS 頻出語 · 専用シーンイラスト · 英米音声例文 · FSRS 間隔反復
+
+[**Web 版を無料で試す ↗**](https://0xlei.tech/words/)　 /　 [48 秒紹介動画](docs/assets/launch.mp4)　 /　 [データセット](data/)　 /　 [简体中文](README.md)　 /　 [繁體中文](README.zh-TW.md)　 /　 [English](README.en.md)　 /　 [한국어](README.ko.md)
+
+<br>
+
+**ネイティブ iOS アプリ「詞光 (Ciguang)」App Store で配信中（日本語対応）**<br>
+Metal 3D ワード星空 · 7,298 語専用イラスト · 14,596 件の英米音声例文 · FSRS 記憶曲線 · AI IELTS スピーキング模試＆ライティング添削<br>
+[**App Store で無料ダウンロード**](https://apps.apple.com/jp/app/id6827459612)　/　[**日本語公式サイト**](https://api.billswise.cn/app/ja/)
+
+</div>
+
+---
+
+## 選べる 2 つの使い方
+
+1. **Web 版＆オープンソース（カスタマイズ派・無料派におすすめ）**：この GitHub リポジトリ（5,800+ Stars）のコードと CC BY 4.0 データセットを使って、ブラウザでそのまま学習したり自由にカスタマイズできます → [https://0xlei.tech/words/](https://0xlei.tech/words/)
+2. **ネイティブ iOS アプリ「詞光」（毎日手軽に続けたい方におすすめ）**：広告ゼロのネイティブ iPhone / iPad アプリ。Metal 3D 星空マップ、3 種類のイラスト画風切替、端末内シャドーイング、AI IELTS スピーキング・ライティング添削まで 1 つに集約 → [App Store でダウンロード](https://apps.apple.com/jp/app/id6827459612)
+
+## 主な特徴
+
+- **1 語 1 シーンイラスト**：7,298 語の IELTS 頻出英単語を視覚イメージと結びつけて長期定着。
+- **イギリス英語・アメリカ英語の音声読み上げ**：14,596 件の実用例文を英米 2 つのアクセントでリスニング。
+- **FSRS 間隔反復アルゴリズム**：忘却の直前タイミングを単語ごとに予測し、試験日から逆算して毎日の学習量を自動最適化。
+- **3D ワード星空マップ**：19 のテーマ星座で構成された夜空に、覚えた単語が星として点灯。
+
+## ライセンス
+
+- コード：MIT License（[LICENSE](LICENSE)）
+- 単語データセット：CC BY 4.0（[CONTENT_LICENSE.md](CONTENT_LICENSE.md)）
