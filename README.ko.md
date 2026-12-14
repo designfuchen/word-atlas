@@ -15,6 +15,8 @@
 **네이티브 iOS 앱 'Ciguang (词光)' App Store 출시 (한국어 지원)**<br>
 Metal 3D 단어 별자리 지도 · 7,298개 전용 일러스트 · 14,596개 영·미 발음 예문 · FSRS 망각곡선 · AI IELTS 스피킹·라이팅 첨삭<br>
 [**App Store에서 무료 다운로드**](https://apps.apple.com/kr/app/id6827459612) · [**공식 3일 Pro 무료 체험 코드 `WORDATLAS3` 받기**](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3)　/　[**한국어 공식 안내 페이지**](https://api.billswise.cn/app/ko/)　/　[IELTS 7.0 암기 가이드](https://api.billswise.cn/app/ko/ielts-words/)　/　[Anki 비교](https://api.billswise.cn/app/ko/anki-alternative/)　/　[IELTS 스피킹·라이팅](https://api.billswise.cn/app/ko/ielts-speaking/)
+
+> **기간 한정 평생 이용권 특가（2026년 12월 17일 01:00 KST 종료）**：iOS 평생 이용권 Pro 출시 특가 진행 중(종료 후 정가 전환). 공식 코드 `WORDATLAS3`로 3일 무료 체험도 바로 시작할 수 있습니다.
 - [토익 800+ · 토플 그림 영단어 가이드](https://api.billswise.cn/app/ko/toeic-toefl-words/)
 - [아이엘츠 6.5~7.5 단기 완성 90일 영단어 플랜](https://api.billswise.cn/app/ko/ielts-study-plan/)
 - [2026 아이폰 영단어 어플 추천 기준（그림·FSRS-6）](https://api.billswise.cn/app/ko/best-english-vocab-app/)
