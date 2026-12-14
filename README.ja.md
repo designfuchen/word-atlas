@@ -19,6 +19,7 @@ Metal 3D ワード星空 · 7,298 語専用イラスト · 14,596 件の英米�
 - [IELTS 6.5〜7.5 合格ロードマップ（1日30語×FSRS-6）](https://api.billswise.cn/app/ja/ielts-study-plan/)
 - [【2026年】広告なし・イラスト＆FSRS-6対応のおすすめ英単語アプリ](https://api.billswise.cn/app/ja/best-english-vocab-app/)
 - [mikan・Quizlet・Duolingo からの乗り換え比較](https://api.billswise.cn/app/ja/mikan-duolingo-alternative/)
+- [外資系・海外MBA・駐在向け｜1日15分で仕上げる英単語アプリ](https://api.billswise.cn/app/ja/business-english-mba-vocab/)
 
 </div>
 
