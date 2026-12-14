@@ -19,6 +19,7 @@ Metal 3D 詞光星圖 · 7,298 字一字一畫 · 14,596 句英美音例句 · A
 - [雅思 6.5–7.5 衝刺讀書計畫（每天 30 詞×FSRS-6）](https://api.billswise.cn/app/tw/ielts-study-plan/)
 - [2026 iPhone 背單字 App 推薦比較（無廣告插畫＋FSRS-6）](https://api.billswise.cn/app/tw/best-english-vocab-app/)
 - [Quizlet・Duolingo 替代推薦比較](https://api.billswise.cn/app/tw/quizlet-duolingo-alternative/)
+- [外商轉職・海外移民・在職衝刺雅思 7.5 攻略](https://api.billswise.cn/app/tw/business-overseas-ielts/)
 
 </div>
 
