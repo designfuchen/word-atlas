@@ -18,6 +18,7 @@ Metal 3D 詞光星圖 · 7,298 字一字一畫 · 14,596 句英美音例句 · A
 - [多益金色證書・托福插畫單字指南](https://api.billswise.cn/app/tw/toeic-toefl-words/)
 - [雅思 6.5–7.5 衝刺讀書計畫（每天 30 詞×FSRS-6）](https://api.billswise.cn/app/tw/ielts-study-plan/)
 - [2026 iPhone 背單字 App 推薦比較（無廣告插畫＋FSRS-6）](https://api.billswise.cn/app/tw/best-english-vocab-app/)
+- [Quizlet・Duolingo 替代推薦比較](https://api.billswise.cn/app/tw/quizlet-duolingo-alternative/)
 
 </div>
 
