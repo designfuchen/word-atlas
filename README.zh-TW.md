@@ -14,7 +14,7 @@
 
 **詞光 iOS 原生 App 已上架 App Store（支援繁體中文）**<br>
 Metal 3D 詞光星圖 · 7,298 字一字一畫 · 14,596 句英美音例句 · AI 雅思口說模考與寫作批改 · 支援匯入網頁版進度<br>
-[**App Store 免費下載**](https://apps.apple.com/tw/app/id6827459612) · [**一鍵領取官方 14 天 Pro 免費體驗 `WORDATLAS14`**](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS14)　/　[**繁體中文官網介紹**](https://api.billswise.cn/app/tw/)　/　[雅思 7.0 備考指南](https://api.billswise.cn/app/tw/ielts-words/)　/　[Anki 替代比較](https://api.billswise.cn/app/tw/anki-alternative/)　/　[雅思口說寫作 AI 指南](https://api.billswise.cn/app/tw/ielts-speaking/)
+[**App Store 免費下載**](https://apps.apple.com/tw/app/id6827459612) · [**一鍵領取官方 3 天 Pro 免費體驗 `WORDATLAS3`**](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3)　/　[**繁體中文官網介紹**](https://api.billswise.cn/app/tw/)　/　[雅思 7.0 備考指南](https://api.billswise.cn/app/tw/ielts-words/)　/　[Anki 替代比較](https://api.billswise.cn/app/tw/anki-alternative/)　/　[雅思口說寫作 AI 指南](https://api.billswise.cn/app/tw/ielts-speaking/)
 - [多益金色證書・托福插畫單字指南](https://api.billswise.cn/app/tw/toeic-toefl-words/)
 - [雅思 6.5–7.5 衝刺讀書計畫（每天 30 詞×FSRS-6）](https://api.billswise.cn/app/tw/ielts-study-plan/)
 
