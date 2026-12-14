@@ -15,6 +15,7 @@
 **네이티브 iOS 앱 'Ciguang (词光)' App Store 출시 (한국어 지원)**<br>
 Metal 3D 단어 별자리 지도 · 7,298개 전용 일러스트 · 14,596개 영·미 발음 예문 · FSRS 망각곡선 · AI IELTS 스피킹·라이팅 첨삭<br>
 [**App Store에서 무료 다운로드**](https://apps.apple.com/kr/app/id6827459612)　/　[**한국어 공식 안내 페이지**](https://api.billswise.cn/app/ko/)　/　[IELTS 7.0 암기 가이드](https://api.billswise.cn/app/ko/ielts-words/)　/　[Anki 비교](https://api.billswise.cn/app/ko/anki-alternative/)　/　[IELTS 스피킹·라이팅](https://api.billswise.cn/app/ko/ielts-speaking/)
+- [토익 800+ · 토플 그림 영단어 가이드](https://api.billswise.cn/app/ko/toeic-toefl-words/)
 
 </div>
 
