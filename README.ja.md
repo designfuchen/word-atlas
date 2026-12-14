@@ -18,6 +18,7 @@ Metal 3D ワード星空 · 7,298 語専用イラスト · 14,596 件の英米�
 - [英検準1級・TOEIC 800+ 向けイラスト英単語ガイド](https://api.billswise.cn/app/ja/eiken-toeic-words/)
 - [IELTS 6.5〜7.5 合格ロードマップ（1日30語×FSRS-6）](https://api.billswise.cn/app/ja/ielts-study-plan/)
 - [【2026年】広告なし・イラスト＆FSRS-6対応のおすすめ英単語アプリ](https://api.billswise.cn/app/ja/best-english-vocab-app/)
+- [mikan・Quizlet・Duolingo からの乗り換え比較](https://api.billswise.cn/app/ja/mikan-duolingo-alternative/)
 
 </div>
 
