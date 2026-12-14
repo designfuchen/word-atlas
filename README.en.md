@@ -21,6 +21,7 @@
 - [Official Press Kit & Review Assets](https://api.billswise.cn/app/press/)
 - [30-Day & 90-Day IELTS Band 7.5 Study Plan (FSRS-6)](https://api.billswise.cn/app/en/ielts-study-plan/)
 - [Best Visual IELTS Vocabulary App for iPhone (2026)](https://api.billswise.cn/app/en/best-ielts-vocabulary-app/)
+- [Quizlet & Magoosh IELTS Vocabulary Alternative (2026)](https://api.billswise.cn/app/en/quizlet-magoosh-alternative/)
 
 [![Follow @yangleiocx3](https://img.shields.io/badge/Follow_me-@yangleiocx3-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/yangleiocx3)
 
