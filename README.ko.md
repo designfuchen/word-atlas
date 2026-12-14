@@ -19,6 +19,7 @@ Metal 3D 단어 별자리 지도 · 7,298개 전용 일러스트 · 14,596개 �
 - [아이엘츠 6.5~7.5 단기 완성 90일 영단어 플랜](https://api.billswise.cn/app/ko/ielts-study-plan/)
 - [2026 아이폰 영단어 어플 추천 기준（그림·FSRS-6）](https://api.billswise.cn/app/ko/best-english-vocab-app/)
 - [말해보카·퀴즐렛·듀오링고 대안 비교](https://api.billswise.cn/app/ko/quizlet-duolingo-alternative/)
+- [외국계·해외MBA·이민 직장인을 위한 하루 15분 영단어 앱](https://api.billswise.cn/app/ko/business-mba-english-vocab/)
 
 </div>
 
