@@ -17,7 +17,7 @@
 
 <br>
 
-**Ciguang (Word Atlas) Native iOS App is on the App Store**: 3D Metal Word Galaxy · 7,298 Illustrated IELTS Words · Bilingual Classics & IELTS AI · Import Web Progress<br>[Download Free on App Store](https://apps.apple.com/us/app/id6827459612) · [**Redeem Official 14-Day Pro Free Pass (`WORDATLAS14`)**](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS14)　/　[English](https://api.billswise.cn/app/en/)　/　[IELTS Guide](https://api.billswise.cn/app/en/ielts-vocabulary/)　/　[Anki Alternative](https://api.billswise.cn/app/en/anki-alternative/)　/　[IELTS Speaking AI](https://api.billswise.cn/app/en/ielts-speaking/)　/　[繁體中文](https://api.billswise.cn/app/tw/)　/　[日本語](https://api.billswise.cn/app/ja/)　/　[한국어](https://api.billswise.cn/app/ko/)
+**Ciguang (Word Atlas) Native iOS App is on the App Store**: 3D Metal Word Galaxy · 7,298 Illustrated IELTS Words · Bilingual Classics & IELTS AI · Import Web Progress<br>[Download Free on App Store](https://apps.apple.com/us/app/id6827459612) · [**Redeem Official 3-Day Pro Free Pass (`WORDATLAS3`)**](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3)　/　[English](https://api.billswise.cn/app/en/)　/　[IELTS Guide](https://api.billswise.cn/app/en/ielts-vocabulary/)　/　[Anki Alternative](https://api.billswise.cn/app/en/anki-alternative/)　/　[IELTS Speaking AI](https://api.billswise.cn/app/en/ielts-speaking/)　/　[繁體中文](https://api.billswise.cn/app/tw/)　/　[日本語](https://api.billswise.cn/app/ja/)　/　[한국어](https://api.billswise.cn/app/ko/)
 - [Official Press Kit & Review Assets](https://api.billswise.cn/app/press/)
 - [30-Day & 90-Day IELTS Band 7.5 Study Plan (FSRS-6)](https://api.billswise.cn/app/en/ielts-study-plan/)
 
