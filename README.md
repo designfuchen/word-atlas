@@ -17,7 +17,7 @@
 
 <br>
 
-**词光 iOS 原生 App 已上架 App Store**：3D Metal 词光星图 · 7,298 词一词一画 · 原版书与 AI 雅思口语写作 · 支持导入网页版进度<br>[App Store 免费下载](https://apps.apple.com/app/id6827459612)　/　[简体中文](https://api.billswise.cn/app/)　/　[繁體中文](https://api.billswise.cn/app/tw/)　/　[English](https://api.billswise.cn/app/en/)　/　[日本語](https://api.billswise.cn/app/ja/)　/　[한국어](https://api.billswise.cn/app/ko/)
+**词光 iOS 原生 App 已上架 App Store**：3D Metal 词光星图 · 7,298 词一词一画 · 原版书与 AI 雅思口语写作 · 支持导入网页版进度<br>[App Store 免费下载](https://apps.apple.com/app/id6827459612)　/　[**领取 14 天 Pro 官方体验码 `WORDATLAS14`**](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS14)　/　[简体中文](https://api.billswise.cn/app/)　/　[繁體中文](https://api.billswise.cn/app/tw/)　/　[English](https://api.billswise.cn/app/en/)　/　[日本語](https://api.billswise.cn/app/ja/)　/　[한국어](https://api.billswise.cn/app/ko/)
 
 [![关注 @yangleiocx3](https://img.shields.io/badge/%E5%85%B3%E6%B3%A8%E6%88%91-@yangleiocx3-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/yangleiocx3)
 
