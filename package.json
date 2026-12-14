@@ -18,18 +18,18 @@
     "format:check": "prettier --check src vite.config.ts scripts/*.mjs package.json tsconfig.json"
   },
   "dependencies": {
-    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/fraunces": "^5.3.1",
     "lucide-react": "^0.577.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "ts-fsrs": "^5.4.2"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^4.7.0",
-    "playwright": "^1.65.2",
+    "playwright": "^1.66.0",
     "prettier": "^3.10.2",
     "tsx": "^4.23.15",
     "typescript": "~5.9.3",
