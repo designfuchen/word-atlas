@@ -16,6 +16,7 @@
 Metal 3D ワード星空 · 7,298 語専用イラスト · 14,596 件の英米音声例文 · FSRS 記憶曲線 · AI IELTS スピーキング模試＆ライティング添削<br>
 [**App Store で無料ダウンロード**](https://apps.apple.com/jp/app/id6827459612)　/　[**日本語公式サイト**](https://api.billswise.cn/app/ja/)　/　[IELTS 7.0 学習ガイド](https://api.billswise.cn/app/ja/ielts-words/)　/　[Anki との比較](https://api.billswise.cn/app/ja/anki-alternative/)　/　[IELTS スピーキング・ライティング対策](https://api.billswise.cn/app/ja/ielts-speaking/)
 - [英検準1級・TOEIC 800+ 向けイラスト英単語ガイド](https://api.billswise.cn/app/ja/eiken-toeic-words/)
+- [IELTS 6.5〜7.5 合格ロードマップ（1日30語×FSRS-6）](https://api.billswise.cn/app/ja/ielts-study-plan/)
 
 </div>
 
