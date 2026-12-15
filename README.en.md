@@ -174,3 +174,5 @@ For academic or curriculum citations, see [CITATION.cff](CITATION.cff).
 Made by [@designfuchen](https://github.com/designfuchen). Follow the build on [X · @yangleiocx3](https://x.com/yangleiocx3).
 
 If Word Atlas helps you, consider starring the repository or sharing it with another learner.
+
+- **New Zealand Skilled Migrant & Uni IELTS:** [New Zealand IELTS & PTE Vocabulary Guide](https://api.billswise.cn/app/en/new-zealand-ielts-pr/)
