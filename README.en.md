@@ -26,6 +26,9 @@
 - [Quizlet & Magoosh IELTS Vocabulary Alternative (2026)](https://api.billswise.cn/app/en/quizlet-magoosh-alternative/)
 - [IELTS Band 7.5–8.0 for Canada Express Entry, Australia PR & UK Visa](https://api.billswise.cn/app/en/ielts-immigration-pr/)
 - [Australia PR (189/190/491) IELTS Band 8 Vocabulary Guide](https://api.billswise.cn/app/en/australia-ielts-pr/)
+- **Australia PTE Academic (79+ Superior English):** [PTE Academic Vocabulary & Collocations Guide](https://api.billswise.cn/app/en/pte-academic-vocabulary/) · [澳洲 PTE 7/8 炸中文专页](https://api.billswise.cn/app/au/pte/)
+- **Sydney & Melbourne Uni / PR Hub:** [澳洲八大与悉尼/墨尔本雅思专页](https://api.billswise.cn/app/au/sydney-melbourne-ielts/)
+- **Canada / UK / US High-Score Guides:** [Canada Express Entry CLB 9](https://api.billswise.cn/app/en/canada-express-entry-ielts/) · [UK Universities & UKVI IELTS](https://api.billswise.cn/app/en/uk-universities-ielts-oet/) · [US TOEFL / Grad School Vocab](https://api.billswise.cn/app/en/usa-toefl-gre-grad-vocab/)
 
 [![Follow @yangleiocx3](https://img.shields.io/badge/Follow_me-@yangleiocx3-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/yangleiocx3)
 
