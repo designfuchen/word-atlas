@@ -36,3 +36,5 @@ Metal 3D 詞光星圖 · 7,298 字一字一畫 · 14,596 句英美音例句 · A
 
 - 程式碼：MIT License（[LICENSE](LICENSE)）
 - 詞庫資料集：CC BY 4.0（[CONTENT_LICENSE.md](CONTENT_LICENSE.md)）
+
+- **澳洲留學 / 技術移民 / PTE 專頁**：[澳洲 IELTS / PTE 高分單字攻略（繁體中文）](https://api.billswise.cn/app/tw/australia-ielts-pr/)
