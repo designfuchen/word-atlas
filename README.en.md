@@ -176,3 +176,5 @@ Made by [@designfuchen](https://github.com/designfuchen). Follow the build on [X
 If Word Atlas helps you, consider starring the repository or sharing it with another learner.
 
 - **New Zealand Skilled Migrant & Uni IELTS:** [New Zealand IELTS & PTE Vocabulary Guide](https://api.billswise.cn/app/en/new-zealand-ielts-pr/)
+
+- **Targeted Exam Guides:** [PTE Reading FIB Collocations](https://api.billswise.cn/app/en/pte-reading-fill-in-the-blanks/) · [IELTS Writing Task 2 Band 7.5–8.5](https://api.billswise.cn/app/en/ielts-writing-task-2-vocabulary/) · [Australia AHPRA / UK NMC Healthcare IELTS & OET](https://api.billswise.cn/app/en/oet-ielts-healthcare-australia/)
