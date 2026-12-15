@@ -43,3 +43,5 @@ Metal 3D ワード星空 · 7,298 語専用イラスト · 14,596 件の英米�
 
 - コード：MIT License（[LICENSE](LICENSE)）
 - 単語データセット：CC BY 4.0（[CONTENT_LICENSE.md](CONTENT_LICENSE.md)）
+
+- **オーストラリア留学・ワーホリ専用ガイド**: [オーストラリア IELTS / PTE イラスト英単語対策（日本語）](https://api.billswise.cn/app/ja/australia-ielts-working-holiday/)
