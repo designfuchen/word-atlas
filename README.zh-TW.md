@@ -1,3 +1,5 @@
+> **⏰ 最後 15 小時（今晚 2026-12-17 00:00 結束）：** 詞光 iOS v1.2.5 上線限時終身方案今晚零點截止！[App Store 立即下載](https://apps.apple.com/tw/app/id6827459612) · [一鍵兌換官方 3 天免費 Pro（WORDATLAS3）](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3)
+
 <div align="center">
 
 <a href="https://0xlei.tech/words/"><img src="docs/assets/cover-v2.jpg" alt="詞光 Word Atlas — 一字一畫，點亮雅思" width="100%"></a>
