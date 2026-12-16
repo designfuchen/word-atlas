@@ -19,6 +19,7 @@ import { AmbiencePicker } from "../ui/Ambience";
 import { Ring } from "../ui/Ring";
 import { Speak } from "../ui/Speak";
 import { shareSession } from "../ui/shareSession";
+import { useSpellSlotReorder } from "../ui/useSpellSlotReorder";
 
 const Galaxy = lazy(() => import("../galaxy/Galaxy").then((m) => ({ default: m.Galaxy })));
 
@@ -400,6 +401,16 @@ function SpellDiffView({ typed, expected }: { typed: string; expected: string })
 
 function SpellInput({ entry, pending, hints, inputRef, onHint, onSubmit }: { entry: Entry; pending?: { correct: boolean; value: string }; hints: number; inputRef?: React.RefObject<HTMLInputElement | null>; onHint: () => void; onSubmit: (v: string) => void }) {
   const [value, setValue] = useState("");
+  const reorder = useCallback((from: number, to: number) => {
+    setValue((current) => {
+      const letters = Array.from(current);
+      if (from >= letters.length || to >= letters.length) return current;
+      const [letter] = letters.splice(from, 1);
+      letters.splice(to, 0, letter);
+      return letters.join("");
+    });
+  }, []);
+  const { slotsRef, drag } = useSpellSlotReorder(!pending, reorder);
   const fallbackRef = useRef<HTMLInputElement>(null);
   const input = inputRef ?? fallbackRef;
   const target = entry.w;
@@ -427,7 +438,7 @@ function SpellInput({ entry, pending, hints, inputRef, onHint, onSubmit }: { ent
       {pending && !pending.correct ? (
         <SpellDiffView typed={pending.value} expected={target} />
       ) : (
-        <div className="slots" aria-hidden="true" onClick={() => input.current?.focus()}>
+        <div ref={slotsRef} className="slots" aria-hidden="true" onClick={() => input.current?.focus()}>
           {Array.from({ length: slotCount }, (_, i) => {
             const ch = pending?.correct ? shownChars[i] : targetChars[i] ?? shownChars[i] ?? "";
             const typed = shownChars[i];
@@ -435,6 +446,7 @@ function SpellInput({ entry, pending, hints, inputRef, onHint, onSubmit }: { ent
               <span
                 key={i}
                 className={`slot ${ch === " " ? "slot-space" : ""} ${typed !== undefined ? (pending ? "is-ok" : "is-filled") : ""} ${!pending && i === shownChars.length ? "is-caret" : ""}`}
+                data-reorder={drag?.from === i ? "source" : drag?.to === i ? "target" : undefined}
               >
                 {typed ?? ""}
               </span>
@@ -457,14 +469,17 @@ function SpellInput({ entry, pending, hints, inputRef, onHint, onSubmit }: { ent
         readOnly={!!pending}
       />
       {!pending && (
-        <div className="spell-actions">
-          <button type="button" className="btn btn-ghost" onClick={onHint} disabled={hints >= target.length - 1}>
-            <Lightbulb size={17} /> 提示字母
-          </button>
-          <button type="submit" className="btn btn-primary" disabled={!value.trim()}>
-            确认 <kbd>Enter</kbd>
-          </button>
-        </div>
+        <>
+          <p className="spell-reorder-help muted">长按已输入的字母，拖到要放的位置。</p>
+          <div className="spell-actions">
+            <button type="button" className="btn btn-ghost" onClick={onHint} disabled={hints >= target.length - 1}>
+              <Lightbulb size={17} /> 提示字母
+            </button>
+            <button type="submit" className="btn btn-primary" disabled={!value.trim()}>
+              确认 <kbd>Enter</kbd>
+            </button>
+          </div>
+        </>
       )}
     </form>
   );
