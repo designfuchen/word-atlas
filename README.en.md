@@ -1,3 +1,5 @@
+> **⏰ FINAL DAY (Ends Tonight — Dec 17, 2026 00:00 UTC+8 / 03:00 AEDT / Dec 16 11:00 EST):** Ciguang iOS v1.2.5 Launch Lifetime Offer ends tonight! [Download Free on App Store](https://apps.apple.com/app/id6827459612) · [Redeem Official 3-Day Free Pro (`WORDATLAS3`)](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3)
+
 <div align="center">
 
 <a href="https://0xlei.tech/words/"><img src="docs/assets/cover-v2.jpg" alt="词光 · Word Atlas — an illustrated world of words" width="100%"></a>
