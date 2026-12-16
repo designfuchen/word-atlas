@@ -47,3 +47,5 @@ Metal 3D 단어 별자리 지도 · 7,298개 전용 일러스트 · 14,596개 �
 - 데이터셋: CC BY 4.0 ([CONTENT_LICENSE.md](CONTENT_LICENSE.md))
 
 - **호주 유학·영주권(PR) 전용 가이드**: [호주 IELTS & PTE 일러스트 영단어 가이드 (한국어)](https://api.billswise.cn/app/ko/australia-ielts-pte/)
+
+- **개발자 공식 프로필**: [Google Search Profile (@yangleiocx3)](https://profile.google/@yangleiocx3) · [DEV Community](https://dev.to/ciguang_app)
