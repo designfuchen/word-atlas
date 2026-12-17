@@ -1,4 +1,4 @@
-> **⏰ 마지막 날 (오늘 밤 2026-12-17 01:00 KST 종료):** Ciguang iOS v1.2.5 런칭 한정 평생 이용권 특가가 오늘 밤 종료됩니다! [App Store 무료 다운로드](https://apps.apple.com/kr/app/id6827459612) · [공식 3일 무료 Pro 코드 `WORDATLAS3`](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3)
+> **⏰ 마지막 날 (오늘 밤 2026-12-17 01:00 KST 종료):** Ciguang iOS v1.2.6 런칭 한정 평생 이용권 특가가 오늘 밤 종료됩니다! [App Store 무료 다운로드](https://apps.apple.com/kr/app/id6827459612) · [공식 3일 무료 Pro 코드 `WORDATLAS3`](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3)
 
 <div align="center">
 
