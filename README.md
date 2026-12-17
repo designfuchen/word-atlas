@@ -1,4 +1,3 @@
-> **⏰ 最后 15 小时（今晚 2026-12-17 00:00 结束）：** 词光 iOS v1.2.5 上线限时终身买断特惠今晚零点截止（结束后恢复常规终身价）！[App Store 立即下载](https://apps.apple.com/app/id6827459612) · [一键兑换官方 3 天免费 Pro（WORDATLAS3）](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3)
 
 <div align="center">
 
