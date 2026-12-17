@@ -96,3 +96,19 @@ test("exact, prefix, and substring hits always outrank fuzzy matches without dup
   assert.ok(res.includes("firm"));
   assert.equal(new Set(res).size, res.length);
 });
+
+test("English search accepts full-width letters without changing displayed headwords", () => {
+  assert.equal(searchAtlas(atlas, "　ＷＩＮＤ　")[0]?.word, "wind");
+  assert.equal(searchAtlas(atlas, "ｗｎｉｄ")[0]?.word, "wind");
+});
+
+test("known spelling variants rank below an exact headword and above prefixes", () => {
+  const colour = ref("colour", "colour", "n. 颜色");
+  const colorless = ref("colorless", "colorless", "adj. 无色的");
+  const britishAtlas = { words: [colorless, colour] } as Atlas;
+  assert.deepEqual(searchAtlas(britishAtlas, "ｃｏｌｏｒ").map((w) => w.id), ["colour", "colorless"]);
+
+  const color = ref("color", "color", "n. 颜色");
+  const bothAtlas = { words: [colorless, colour, color] } as Atlas;
+  assert.deepEqual(searchAtlas(bothAtlas, "color").map((w) => w.id), ["color", "colour", "colorless"]);
+});
