@@ -1,4 +1,4 @@
-> **⏰ 最終日（今夜 2026-12-17 01:00 JST 終了）：** 詞光 iOS v1.2.5 リリース記念の買い切り特価は今夜終了します！[App Store で無料ダウンロード](https://apps.apple.com/jp/app/id6827459612) · [公式3日間無料Proコード `WORDATLAS3`](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3)
+> **⏰ 最終日（今夜 2026-12-17 01:00 JST 終了）：** 詞光 iOS v1.2.6 リリース記念の買い切り特価は今夜終了します！[App Store で無料ダウンロード](https://apps.apple.com/jp/app/id6827459612) · [公式3日間無料Proコード `WORDATLAS3`](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3)
 
 <div align="center">
 
