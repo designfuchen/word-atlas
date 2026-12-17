@@ -39,6 +39,8 @@
 }
 
 .hm-head {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -76,9 +78,8 @@
 
 .hm-scroll {
   overflow-x: auto;
-  padding-top: 34px;
-  margin-top: -26px;
-  padding-bottom: 4px;
+  padding: 36px 8px 10px 4px;
+  margin-top: -20px;
   scrollbar-width: thin;
 }
 
@@ -184,7 +185,8 @@
 .hm-cell:hover,
 .hm-cell:focus-visible,
 .hm-cell.is-active {
-  transform: scale(1.18);
+  position: relative;
+  transform: scale(1.1);
   z-index: 4;
   border-color: var(--ink);
   outline: none;
