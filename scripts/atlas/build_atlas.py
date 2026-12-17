@@ -18,6 +18,7 @@ import shutil
 import subprocess
 
 from common import FORGE, ROOT
+from export_rows import CSV_COLUMNS, INDEX_FIELDS, csv_row, index_row
 
 TOPICS = [
     ("education", "教育"), ("work", "职场"), ("technology", "科技"), ("science", "科学"),
@@ -128,14 +129,9 @@ def main():
         flags = list(ex.map(media, entries))
 
     index = []
-    for i, (c, m) in enumerate(zip(entries, flags)):
+    for c, m in zip(entries, flags):
         c["m"] = m
-        s0 = c["senses"][0]
-        zh = f'{s0["pos"]} {s0["zh"]}'.strip()
-        # Senses after the first ride along so search can reach 缠绕 and 蜿蜒 on
-        # the `wind` row, not just its first meaning. `|` never appears in a gloss.
-        more = "|".join(f'{s["pos"]} {s["zh"]}'.strip() for s in c["senses"][1:])
-        index.append([c["id"], c["w"], zh, c["uk"] or c["us"], CEFR.index(c["cefr"]), TOPIC_INDEX[c["topic"]], m, more])
+        index.append(index_row(c, CEFR, TOPIC_INDEX))
 
     for n in range(0, len(entries), 100):
         chunk = [{k: v for k, v in c.items() if not k.startswith("_")} for c in entries[n : n + 100]]
@@ -153,7 +149,7 @@ def main():
         "chunk": 100,
         "topics": TOPICS,
         "cefr": CEFR,
-        "fields": ["id", "word", "zh", "ipa", "cefr", "topic", "media", "more"],
+        "fields": INDEX_FIELDS,
         "words": index,
     }
     (PUB / "index.json").write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")))
@@ -163,16 +159,8 @@ def main():
     (DATA / "word-atlas.json").write_text(json.dumps(public, ensure_ascii=False, indent=1))
     with open(DATA / "word-atlas.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["id", "word", "ipa_uk", "ipa_us", "cefr", "topic", "meanings_zh", "definition_en",
-                    "example1_en", "example1_zh", "example2_en", "example2_zh", "collocations", "word_family",
-                    "synonyms", "antonyms", "tip_zh"])
-        for c in public:
-            ex = c["ex"] + [{"en": "", "zh": ""}] * (2 - len(c["ex"]))
-            w.writerow([c["id"], c["w"], c["uk"], c["us"], c["cefr"], c["topic"],
-                        " | ".join(f'{s["pos"]} {s["zh"]}' for s in c["senses"]),
-                        " | ".join(s["en"] for s in c["senses"]),
-                        ex[0]["en"], ex[0]["zh"], ex[1]["en"], ex[1]["zh"],
-                        " ; ".join(c["col"]), " ; ".join(c["fam"]), ", ".join(c["syn"]), ", ".join(c["ant"]), c["tip"]])
+        w.writerow(CSV_COLUMNS)
+        w.writerows(csv_row(c) for c in public)
     (FORGE / "build-warnings.json").write_text(json.dumps(warnings, ensure_ascii=False, indent=1))
     print(json.dumps({k: meta[k] for k in ("count", "examples", "illustrated", "voiced")}), "warnings", len(warnings))
 
