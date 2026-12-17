@@ -93,6 +93,41 @@ export default function App() {
   );
 }
 
+/**
+ * iOS leaves the layout viewport where the keyboard pushed it after the
+ * keyboard closes. The fixed tabbar still looks right, but taps at its visible
+ * position miss because the hit-test region never moved back (#73). Track the
+ * visual viewport and, once it settles at full height again, drop the field and
+ * restore the page offset that was in effect before the keyboard opened.
+ */
+function useKeyboardSettle() {
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    let wasOpen = false;
+    let savedY = 0;
+    const check = () => {
+      const open = vv.height < window.innerHeight - 24 || vv.offsetTop > 40;
+      if (open) {
+        if (!wasOpen) savedY = window.scrollY;
+        wasOpen = true;
+        return;
+      }
+      if (!wasOpen) return;
+      wasOpen = false;
+      const el = document.activeElement;
+      if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) el.blur();
+      if (window.scrollY !== savedY) window.scrollTo(0, savedY);
+    };
+    vv.addEventListener("resize", check);
+    vv.addEventListener("scroll", check);
+    return () => {
+      vv.removeEventListener("resize", check);
+      vv.removeEventListener("scroll", check);
+    };
+  }, []);
+}
+
 function Shell({ privateAvailable }: { privateAvailable: boolean }) {
   const { route, word } = useLocation();
   const onboarded = useStore((s) => s.settings.onboarded);
@@ -100,6 +135,7 @@ function Shell({ privateAvailable }: { privateAvailable: boolean }) {
   const [palette, setPalette] = useState(false);
   const [splash, setSplash] = useState(shouldShowSplash);
   const focus = route.page === "learn";
+  useKeyboardSettle();
 
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
