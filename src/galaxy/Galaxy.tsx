@@ -177,11 +177,18 @@ export function Galaxy({
     if (mode !== "full") return;
     try {
       if (localStorage.getItem("word-atlas:galaxy-hello")) return;
-      localStorage.setItem("word-atlas:galaxy-hello", "1");
     } catch {
       return;
     }
-    const t = window.setTimeout(() => store.get().settings.sfx && void playFile("voice-galaxy-hello.mp3", 0.9), 900);
+    const t = window.setTimeout(async () => {
+      if (!store.get().settings.sfx) return;
+      if (!(await playFile("voice-galaxy-hello.mp3", 0.9))) return;
+      try {
+        localStorage.setItem("word-atlas:galaxy-hello", "1");
+      } catch {
+        /* storage unavailable: the greeting may play again next time */
+      }
+    }, 900);
     return () => clearTimeout(t);
   }, [mode]);
 
