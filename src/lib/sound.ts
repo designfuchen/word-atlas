@@ -61,7 +61,10 @@ function load(file: string) {
       ? fetch(BASE + file)
           .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
           .then((b) => c.decodeAudioData(b))
-          .catch(() => null)
+          .catch(() => {
+            buffers.delete(file); // let the next cue retry instead of staying silent until reload
+            return null;
+          })
       : Promise.resolve(null);
     buffers.set(file, p);
   }
