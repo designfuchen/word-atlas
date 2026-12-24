@@ -22,7 +22,7 @@
 - **澳洲专项直达**：[澳洲雅思 7/8 炸专页](https://api.billswise.cn/app/au/) · [澳洲 PTE 7/8 炸高频搭配专页](https://api.billswise.cn/app/au/pte/) · [悉尼/墨尔本澳洲八大留学生专页](https://api.billswise.cn/app/au/sydney-melbourne-ielts/)
 - **加/英/美高分备考**：[Canada Express Entry CLB 9](https://api.billswise.cn/app/en/canada-express-entry-ielts/) · [UK Russell Group IELTS](https://api.billswise.cn/app/en/uk-universities-ielts-oet/) · [US TOEFL / Grad Vocab](https://api.billswise.cn/app/en/usa-toefl-gre-grad-vocab/)
 
-> **限时上线特惠倒计时（截至北京时间 2026 年 12 月 17 日 0:00）**：iOS 端终身 Pro 买断现享上线特惠价，12 月 17 日起恢复常规终身价（¥498 / $199.99）；也可先用官方码 `WORDATLAS3` 免费体验 3 天完整 Pro。
+> **🎄 圣诞 & 2027 新年特别活动（截至 2027 年 1 月 1 日 24:00）｜感谢 6,200+ GitHub Star 支持**：词光 iOS `v1.2.6` 现已开放**圣诞/新年限时终身买断方案**（具体以所在地区 App Store 展示为准，零广告、100% 离线可用），也可直接领取官方兑换码 [`WORDATLAS3`](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3) **免费体验 3 天完整 Pro**。[🎄 查看 2027 备考指南与圣诞活动页](https://api.billswise.cn/app/en/christmas-2026-english-vocabulary-app-iphone/)
 
 [![关注 @yangleiocx3](https://img.shields.io/badge/%E5%85%B3%E6%B3%A8%E6%88%91-@yangleiocx3-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/yangleiocx3)
 
