@@ -27,6 +27,8 @@ Metal 3D ワード星空 · 7,298 語専用イラスト · 14,596 件の英米�
 
 </div>
 
+> **🎄 クリスマス & 2027 年末年始イベント（2027年1月1日まで）｜6,200+ GitHub Star 感謝**：詞光 iOS `v1.2.6` では期間限定の買い切りプランを提供中（各地域の App Store 表示に準拠・広告ゼロ・完全オフライン FSRS-6）。公式コード [`WORDATLAS3`](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3) で 3 日間 Pro 無料体験も利用可能 · [2027年 年末年始学習ガイド](https://api.billswise.cn/app/ja/2027-new-year-eiken-ielts/)
+
 ---
 
 ## 選べる 2 つの使い方
