@@ -287,9 +287,10 @@ async function speak(
     current = a;
     try {
       await a.play();
-      await new Promise<void>((r) => {
-        a.onended = () => r();
-        a.onpause = () => r();
+      await new Promise<void>((resolve, reject) => {
+        a.onended = () => resolve();
+        a.onpause = () => resolve();
+        a.onerror = () => reject(a.error);
       });
       return "recorded" as const;
     } catch {

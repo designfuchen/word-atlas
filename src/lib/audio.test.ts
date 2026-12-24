@@ -233,6 +233,51 @@ test("AudioPlaylist pause, resume, prev, and stop work reliably", async () => {
   pl.destroy();
 });
 
+test("play falls back to the device voice when the recording fails after it started", async () => {
+  const names = ["window", "Audio", "SpeechSynthesisUtterance"] as const;
+  const saved = names.map((n) => [n, Object.getOwnPropertyDescriptor(globalThis, n)] as const);
+  const spoken: string[] = [];
+  class FailingAudio {
+    playbackRate = 1;
+    error = new Error("network");
+    onerror: (() => void) | null = null;
+    async play() {
+      setTimeout(() => this.onerror?.(), 0);
+    }
+    pause() {}
+  }
+  class Utterance {
+    onend: (() => void) | null = null;
+    constructor(public text: string) {}
+  }
+  const speechSynthesis = {
+    getVoices: () => [],
+    cancel() {},
+    speak(u: Utterance) {
+      spoken.push(u.text);
+      u.onend?.();
+    },
+  };
+  const values = { window: { speechSynthesis }, Audio: FailingAudio, SpeechSynthesisUtterance: Utterance };
+  for (const n of names) Object.defineProperty(globalThis, n, { configurable: true, value: values[n] });
+  // Without the fallback the promise never settles, so race it against a timer.
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const result = await Promise.race([
+      audioMod.play("/audio/w1.mp3", "library"),
+      new Promise((r) => (timer = setTimeout(() => r("pending"), 500))),
+    ]);
+    assert.equal(result, "device");
+    assert.deepEqual(spoken, ["library"]);
+  } finally {
+    clearTimeout(timer);
+    for (const [n, d] of saved) {
+      if (d) Object.defineProperty(globalThis, n, d);
+      else Reflect.deleteProperty(globalThis, n);
+    }
+  }
+});
+
 test("shareOrDownloadPng falls back to PNG download on non-AbortError and respects AbortError", async () => {
   const origNav = Object.getOwnPropertyDescriptor(globalThis, "navigator");
   const origDoc = Object.getOwnPropertyDescriptor(globalThis, "document");
