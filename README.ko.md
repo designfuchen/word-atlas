@@ -27,6 +27,8 @@ Metal 3D 단어 별자리 지도 · 7,298개 전용 일러스트 · 14,596개 �
 
 </div>
 
+> **🎄 크리스마스 & 2027 새해 이벤트 (2027년 1월 1일까지)｜6,200+ GitHub Star 감사**：Ciguang iOS `v1.2.6` 한정 평생 이용 옵션 오픈 (각 지역 App Store 표시 기준 · 광고 제로 · 완전 오프라인 FSRS-6). 공식 코드 [`WORDATLAS3`](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3) 로 3일 Pro 무료 체험 · [2027 학습 플랜](https://api.billswise.cn/app/ko/2027-ielts-toeic-study-plan/)
+
 ---
 
 ## 나에게 맞는 학습 방식 선택
