@@ -26,6 +26,8 @@ Metal 3D 詞光星圖 · 7,298 字一字一畫 · 14,596 句英美音例句 · A
 
 </div>
 
+> **🎄 聖誕與 2027 新年特別活動（截至 2027 年 1 月 1 日）｜感謝 6,200+ GitHub Star 支持**：詞光 iOS `v1.2.6` 開放**限時終身買斷方案**（依所在地區 App Store 顯示為準，零廣告、100% 離線 FSRS-6），並可領取官方兌換碼 [`WORDATLAS3`](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3) 免費體驗 3 天完整 Pro · [2027 繁中留學單字計畫](https://api.billswise.cn/app/tw/2027-ielts-toefl-study-plan/)
+
 ---
 
 ## 兩種學習方式任選
