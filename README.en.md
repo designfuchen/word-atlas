@@ -1,3 +1,4 @@
+> **🎄 Merry Christmas & Happy New Year 2027 Event (Through Jan 1, 2027) · Thank You for 6,238+ GitHub Stars!** Word Atlas (Ciguang) iOS `v1.2.6` is running its official **Holiday Lifetime Event** (one-time unlock option, zero ads, 100% offline FSRS-6), plus a complimentary **3-day full Pro gift pass** via official offer code [`WORDATLAS3`](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3). [🎄 Explore 2027 Study Guides (250 Pages)](https://api.billswise.cn/app/en/guides/)
 
 <div align="center">
 
