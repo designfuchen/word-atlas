@@ -1,4 +1,4 @@
-> **⏰ 最終日（今夜 2026-12-17 01:00 JST 終了）：** 詞光 iOS v1.2.6 リリース記念の買い切り特価は今夜終了します！[App Store で無料ダウンロード](https://apps.apple.com/jp/app/id6827459612) · [公式3日間無料Proコード `WORDATLAS3`](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3)
+> **🎄 メリークリスマス＆2027新年イベント（2027年1月1日まで）｜6,238+ GitHub Star 感謝**：詞光 iOS `v1.2.6` 期間限定の買い切り（Lifetime）オプション開催中（各地域 App Store 表示準拠・広告ゼロ・100%オフライン FSRS-6）。[App Store で無料ダウンロード](https://apps.apple.com/jp/app/id6827459612) · [公式3日間無料Proコード `WORDATLAS3`](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3) · [🎄 2027年英語学習ガイド](https://api.billswise.cn/app/ja/2027-new-year-eiken-ielts/)
 
 <div align="center">
 
@@ -18,7 +18,6 @@
 Metal 3D ワード星空 · 7,298 語専用イラスト · 14,596 件の英米音声例文 · FSRS 記憶曲線 · AI IELTS スピーキング模試＆ライティング添削<br>
 [**App Store で無料ダウンロード**](https://apps.apple.com/jp/app/id6827459612) · [**3日間 Pro 無料体験コード `WORDATLAS3` を受け取る**](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3)　/　[**日本語公式サイト**](https://api.billswise.cn/app/ja/)　/　[IELTS 7.0 学習ガイド](https://api.billswise.cn/app/ja/ielts-words/)　/　[Anki との比較](https://api.billswise.cn/app/ja/anki-alternative/)　/　[IELTS スピーキング・ライティング対策](https://api.billswise.cn/app/ja/ielts-speaking/)
 
-> **期間限定・買い切り特別価格（2026年12月17日 01:00 JST まで）**：iOS 版買い切り Pro は特別価格で提供中（終了後は通常価格へ戻ります）。まずは公式コード `WORDATLAS3` で 3 日間無料体験も可能です。
 - [英検準1級・TOEIC 800+ 向けイラスト英単語ガイド](https://api.billswise.cn/app/ja/eiken-toeic-words/)
 - [IELTS 6.5〜7.5 合格ロードマップ（1日30語×FSRS-6）](https://api.billswise.cn/app/ja/ielts-study-plan/)
 - [【2026年】広告なし・イラスト＆FSRS-6対応のおすすめ英単語アプリ](https://api.billswise.cn/app/ja/best-english-vocab-app/)
