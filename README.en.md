@@ -30,6 +30,10 @@
 - **Sydney & Melbourne Uni / PR Hub:** [澳洲八大与悉尼/墨尔本雅思专页](https://api.billswise.cn/app/au/sydney-melbourne-ielts/)
 - **Canada / UK / US High-Score Guides:** [Canada Express Entry CLB 9](https://api.billswise.cn/app/en/canada-express-entry-ielts/) · [UK Universities & UKVI IELTS](https://api.billswise.cn/app/en/uk-universities-ielts-oet/) · [US TOEFL / Grad School Vocab](https://api.billswise.cn/app/en/usa-toefl-gre-grad-vocab/)
 
+> **🎄 Christmas & 2027 New Year Holiday Event (Through Jan 1, 2027) · Thank You for 6,200+ GitHub Stars!**
+> Unboxed a new iPhone or setting 2027 IELTS / TOEFL / PTE / GRE goals? **Word Atlas (Ciguang) iOS `v1.2.6`** is running a **limited-time Holiday Lifetime special** in-app (zero ads, 100% offline FSRS-6, 7,298 illustrated words + 14,596 UK & US voiced example sentences — check your local App Store price in-app), or [**claim your free 3-Day Full Pro Pass (`WORDATLAS3`)**](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3) right now.
+> **Holiday & 2027 Guides:** [Christmas iPhone Guide](https://api.billswise.cn/app/en/christmas-2026-english-vocabulary-app-iphone/) · [US GRE & TOEFL Winter Sprint](https://api.billswise.cn/app/en/us-gre-toefl-holiday-vocab-sprint/) · [Visual Anki Alternative (No Subscription)](https://api.billswise.cn/app/en/best-anki-alternative-iphone-no-subscription/) · [Australia 2027 EOI/PTE](https://api.billswise.cn/app/au/2027-pte-ielts-eoi-plan/)
+
 [![Follow @yangleiocx3](https://img.shields.io/badge/Follow_me-@yangleiocx3-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/yangleiocx3)
 
 </div>
