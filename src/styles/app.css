@@ -2592,6 +2592,8 @@ code {
   justify-content: center;
   gap: 6px;
   cursor: text;
+  -webkit-user-select: none;
+  user-select: none;
 }
 .slot {
   width: clamp(28px, 7vw, 42px);
@@ -2628,8 +2630,28 @@ code {
   background: var(--terra-soft);
   color: var(--terra-ink);
 }
+.slot[data-reorder="source"] {
+  border-color: var(--terra);
+  transform: scale(1.07);
+}
+.slot[data-reorder="target"] {
+  border-color: var(--terra);
+  background: var(--terra-soft);
+}
+.spell-reorder-help {
+  display: none;
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+}
+@media (any-pointer: coarse) {
+  .spell-reorder-help {
+    display: block;
+  }
+}
 .spell-input {
   position: absolute;
+  pointer-events: none;
   top: 0;
   left: 0;
   width: 100%;
@@ -4160,9 +4182,6 @@ a:hover .mark-needle,
 
 /* ---------- Phase 3: spelling diff, error retry & custom daily goal ---------- */
 
-.spell-input[readonly] {
-  pointer-events: none;
-}
 .spell-diff {
   width: min(100%, 540px);
   margin: 0 auto;
