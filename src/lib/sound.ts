@@ -78,18 +78,19 @@ export function preloadFiles(files: string[]) {
   files.forEach((f) => void load(f));
 }
 
-/** Play any file from the sound folder; call from a user gesture so audio is allowed. */
+/** Play any file from the sound folder; call from a user gesture so audio is allowed. Resolves to whether it started. */
 export async function playFile(file: string, gain = 0.6, delay = 0) {
   const c = audio();
-  if (!c || !master) return;
+  if (!c || !master) return false;
   const buf = await load(file);
-  if (!buf) return;
+  if (!buf) return false;
   const src = c.createBufferSource();
   const g = c.createGain();
   g.gain.value = gain;
   src.buffer = buf;
   src.connect(g).connect(master);
   src.start(c.currentTime + delay);
+  return true;
 }
 
 export async function cue(name: Cue) {
