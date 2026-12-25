@@ -51,17 +51,20 @@ test("exportAnkiCsv merges studied and bookmarked words without duplicates", () 
 
   const out = exportAnkiCsv(atlas, p);
   assert.equal(out.count, 3);
-  assert.ok(out.csv.startsWith("\uFEFFWord,IPA,Meaning,CEFR,Topic,Status,Tags\r\n"));
-
-  const lines = out.csv.slice(1).trim().split("\r\n");
-  assert.equal(lines.length, 4);
-  assert.equal(lines[1], "abundant,/əˈbʌndənt/,adj. 丰富的，充裕的,B2,自然环境,已掌握,word-atlas B2 nature mastered");
-  assert.equal(lines[2], "wind,/wɪnd/,n. 风；v. 缠绕；v. 蜿蜒,A2,自然环境,学习中,word-atlas A2 nature learning bookmarked mistake");
-  assert.equal(lines[3], '"say, ""hi""",/seɪ/,v. 说,A1,日常生活,收藏,word-atlas A1 daily bookmarked');
+  assert.equal(out.csv, [
+    "\uFEFF#separator:Comma",
+    "#html:false",
+    "#tags column:7",
+    "# Word,Meaning,IPA,CEFR,Topic,Status,Tags",
+    "abundant,adj. 丰富的，充裕的,/əˈbʌndənt/,B2,自然环境,已掌握,word-atlas B2 nature mastered",
+    "wind,n. 风；v. 缠绕；v. 蜿蜒,/wɪnd/,A2,自然环境,学习中,word-atlas A2 nature learning bookmarked mistake",
+    '"say, ""hi""",v. 说,/seɪ/,A1,日常生活,收藏,word-atlas A1 daily bookmarked',
+    "",
+  ].join("\r\n"));
 });
 
 test("exportAnkiCsv returns count 0 when nothing is studied or bookmarked", () => {
   const out = exportAnkiCsv(atlas, emptyProgress("word-atlas-open"));
   assert.equal(out.count, 0);
-  assert.equal(out.csv, "\uFEFFWord,IPA,Meaning,CEFR,Topic,Status,Tags\r\n");
+  assert.equal(out.csv.trim().split("\r\n").every((line) => line.startsWith("#")), true);
 });
