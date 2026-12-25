@@ -1,4 +1,4 @@
-> **🎄 メリークリスマス＆2027新年イベント（2027年1月1日まで）｜6,238+ GitHub Star 感謝**：詞光 iOS `v1.2.6` 期間限定の買い切り（Lifetime）オプション開催中（各地域 App Store 表示準拠・広告ゼロ・100%オフライン FSRS-6）。[App Store で無料ダウンロード](https://apps.apple.com/jp/app/id6827459612) · [公式3日間無料Proコード `WORDATLAS3`](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3) · [🎄 2027年英語学習ガイド](https://api.billswise.cn/app/ja/2027-new-year-eiken-ielts/)
+> **🎄 メリークリスマス＆2027新年イベント（2027年1月1日まで）｜6,244+ GitHub Stars（`awesome-english` 5.1k★ / `awesome-ielts` 1.1k★ 掲載）**：詞光 iOS `v1.2.6` 期間限定の買い切り（Lifetime）プラン開催中（広告ゼロ・完全オフライン FSRS-6、価格は各地域 App Store 表示準拠）。[App Store で無料ダウンロード](https://apps.apple.com/jp/app/id6827459612) · [公式3日間無料Proコード `WORDATLAS3`](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3) · [2027年英語学習ガイド](https://api.billswise.cn/app/ja/2027-new-year-eiken-ielts/)
 
 <div align="center">
 
@@ -26,7 +26,6 @@ Metal 3D ワード星空 · 7,298 語専用イラスト · 14,596 件の英米�
 
 </div>
 
-> **🎄 クリスマス & 2027 年末年始イベント（2027年1月1日まで）｜6,200+ GitHub Star 感謝**：詞光 iOS `v1.2.6` では期間限定の買い切りプランを提供中（各地域の App Store 表示に準拠・広告ゼロ・完全オフライン FSRS-6）。公式コード [`WORDATLAS3`](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3) で 3 日間 Pro 無料体験も利用可能 · [2027年 年末年始学習ガイド](https://api.billswise.cn/app/ja/2027-new-year-eiken-ielts/)
 
 ---
 
