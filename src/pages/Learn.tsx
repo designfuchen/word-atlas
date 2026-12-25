@@ -6,7 +6,7 @@ import { play, stopAudio } from "../lib/audio";
 import { burst } from "../lib/burst";
 import { diffSpelling } from "../lib/diff";
 import { cue } from "../lib/sound";
-import { go } from "../lib/router";
+import { go, parse } from "../lib/router";
 import { accepts, spellingsOf } from "../lib/spelling";
 import { gap, normalize } from "../lib/text";
 import { clampSpellInput } from "../lib/typing";
@@ -74,6 +74,13 @@ export function Learn() {
     }
     store.progress((p) => ({ ...p, session: s }));
   }, [atlas]);
+
+  const hadSession = useRef(false);
+  useEffect(() => {
+    if (session) hadSession.current = true;
+    // Cleared in another tab: leave instead of spinning. The summary's own "done" has already changed the hash.
+    else if (hadSession.current && parse(location.hash).route.page === "learn") go({ page: "today" }, null, true);
+  }, [session]);
 
   const ids = useMemo(() => {
     if (!session) return [];
