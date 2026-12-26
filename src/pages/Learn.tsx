@@ -416,6 +416,15 @@ function SpellInput({ entry, pending, hints, inputRef, onHint, onSubmit }: { ent
   const shownChars = Array.from(shown);
   const targetChars = Array.from(target);
   const slotCount = pending?.correct ? Math.max(1, shownChars.length) : Math.max(targetChars.length, shownChars.length);
+  // Tapping a slot puts the caret there, so a wrong letter can be fixed in place
+  // instead of deleting everything after it (#63).
+  const placeCaret = (at: number) => {
+    const el = input.current;
+    if (!el || pending) return;
+    const pos = Math.max(0, Math.min(at, el.value.length));
+    el.focus({ preventScroll: true });
+    el.setSelectionRange(pos, pos);
+  };
   return (
     <form
       className="spell"
@@ -434,6 +443,10 @@ function SpellInput({ entry, pending, hints, inputRef, onHint, onSubmit }: { ent
             return (
               <span
                 key={i}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  placeCaret(i);
+                }}
                 className={`slot ${ch === " " ? "slot-space" : ""} ${typed !== undefined ? (pending ? "is-ok" : "is-filled") : ""} ${!pending && i === shownChars.length ? "is-caret" : ""}`}
               >
                 {typed ?? ""}
