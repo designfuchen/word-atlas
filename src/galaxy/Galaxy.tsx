@@ -26,6 +26,9 @@ export function useGalaxyLayout() {
 
 const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** CSS pixels a resting pointer may sit from a star and still snap onto it. */
+const SNAP_PX = 34;
+
 /** Brightness of every star from the learner's memory state. */
 function starStates(layout: GalaxyLayout, cards: Record<string, { st: number; s: number } | undefined>, highlight?: Set<string>) {
   const out = new Float32Array(layout.n);
@@ -190,11 +193,30 @@ export function Galaxy({
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const lastTwinkle = useRef(0);
   const dwell = useRef(0);
-  useEffect(() => () => window.clearTimeout(dwell.current), []);
+  const snap = useRef(0);
+  useEffect(
+    () => () => {
+      window.clearTimeout(dwell.current);
+      window.clearTimeout(snap.current);
+    },
+    [],
+  );
 
   const local = (e: { clientX: number; clientY: number }) => {
     const r = canvas.current!.getBoundingClientRect();
     return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+
+  /** Reveal the card for a star, twinkling at most once every 400 ms. */
+  const reveal = (index: number, at: { x: number; y: number }) => {
+    const ref = atlas.words[index];
+    if (engine.current) engine.current.hover = index;
+    setHover({ ref, x: at.x, y: at.y });
+    const now = performance.now();
+    if (store.get().settings.sfx && now - lastTwinkle.current > 400) {
+      lastTwinkle.current = now;
+      void cue("twinkle");
+    }
   };
 
   const onMove = (e: React.PointerEvent) => {
@@ -227,20 +249,24 @@ export function Galaxy({
     const i = eng.pick(p.x, p.y);
     eng.hover = i;
     window.clearTimeout(dwell.current);
-    if (i < 0) {
-      dwell.current = window.setTimeout(() => setHover(null), 260);
+    window.clearTimeout(snap.current);
+    if (i >= 0) {
+      if (hover?.ref.id === atlas.words[i].id) return;
+      dwell.current = window.setTimeout(() => reveal(i, p), 120);
       return;
     }
-    const ref = atlas.words[i];
-    if (hover?.ref.id === ref.id) return;
-    dwell.current = window.setTimeout(() => {
-      setHover({ ref, x: p.x, y: p.y });
-      const now = performance.now();
-      if (store.get().settings.sfx && now - lastTwinkle.current > 400) {
-        lastTwinkle.current = now;
-        void cue("twinkle");
+    // Nothing under the exact pixel. A fast sweep usually stops a few pixels
+    // short of a star, so once the cursor settles snap onto the closest one
+    // within reach instead of making the user hunt for it (#69).
+    snap.current = window.setTimeout(() => {
+      const near = eng.pickNearest(p.x, p.y, SNAP_PX);
+      if (near < 0) {
+        setHover(null);
+        return;
       }
-    }, 120);
+      if (hover?.ref.id === atlas.words[near].id) return;
+      reveal(near, p);
+    }, 110);
   };
 
   const onDown = (e: React.PointerEvent) => {
@@ -257,7 +283,10 @@ export function Galaxy({
     drag.current = null;
     if (!eng || !d || d.moved > 8) return;
     const p = local(e);
-    const i = eng.pick(p.x, p.y, e.pointerType === "mouse" ? 16 : 26);
+    const touch = e.pointerType !== "mouse";
+    const hit = eng.pick(p.x, p.y, touch ? 26 : 16);
+    // A fingertip is imprecise: fall back to the nearest star within reach.
+    const i = hit >= 0 ? hit : eng.pickNearest(p.x, p.y, touch ? SNAP_PX : 24);
     if (i < 0) return;
     const ref = atlas.words[i];
     if (e.pointerType !== "mouse" && hover?.ref.id !== ref.id) {
