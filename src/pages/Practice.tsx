@@ -134,6 +134,7 @@ function TypingRound({ mode, entries, onExit, onAgain }: { mode: Mode; entries: 
   const noteTimer = useRef<number | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const e = entries[i];
+  const ipa = e[settings.accent] || e.uk || e.us;
   const target = mode === "word" ? e.w : e.ex[0].en;
   const fits = (typed: string) => (mode === "word" ? accepts(typed, target) : acceptsSentence(typed, target));
 
@@ -328,6 +329,7 @@ function TypingRound({ mode, entries, onExit, onAgain }: { mode: Mode; entries: 
             <p>
               <span className="pos">{e.senses[0].pos}</span> {e.senses[0].zh}
             </p>
+            {ipa && <span className="ipa" lang="en">{ipa}</span>}
           </div>
         )}
         {mode !== "word" && (
