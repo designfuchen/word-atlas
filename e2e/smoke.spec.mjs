@@ -274,6 +274,8 @@ async function main() {
 
       await page.locator(".page.practice.typing .typing-stage").waitFor({ state: "visible", timeout: 10_000 });
       await page.locator(".typing-stage input.typing-input").waitFor({ state: "attached", timeout: 5_000 });
+      const ipa = page.locator(".typing-cue .ipa");
+      assert.ok((await ipa.isVisible()) && (await ipa.textContent())?.trim(), "Expected a visible pronunciation in word practice");
     });
 
     await runJourney("5. Me Page renders semantic <dl class='stat-strip'> & settings", async () => {
